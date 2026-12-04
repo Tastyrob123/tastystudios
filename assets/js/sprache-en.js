@@ -1498,7 +1498,26 @@ TastySprache.buch={
 "Hinterlegte Antworten. Verbindlich ist, was wir Ihnen schreiben.": "Stored answers. What we write to you personally is binding.",
 "Vorführung": "Demonstration",
 "Vorführung des Werkzeugs": "Demonstration of the tool",
-"Ihr Haus am Hafen GmbH · Sandtorkai 7 · 20457 Hamburg": "Your House by the Harbour GmbH · Sandtorkai 7 · 20457 Hamburg"
+"Ihr Haus am Hafen GmbH · Sandtorkai 7 · 20457 Hamburg": "Your House by the Harbour GmbH · Sandtorkai 7 · 20457 Hamburg",
+"Vier Elemente.": "Four elements.",
+"Wir bauen für Hotels und Restaurants die Website und das System dahinter: aus der Welt des Hauses erzählt, lesbar für Gäste und die KI, die sie fragen.": "We build the website for hotels and restaurants and the system behind it: told from the world of the house, readable for guests and the AI they ask.",
+"Erzählt aus der Welt des Hauses, lesbar für Gäste und für die KI.": "Told from the world of the house, readable for guests and for AI.",
+"Schrift, Farben, Bilder und Texte stammen aus Ihrem Haus. Jede Zeile Code ist für Ihr Haus geschrieben.": "Type, colours, images and texts come from your house. Every line of code is written for your house.",
+"Kontrollpanel, Speisekarten, Anfragen & Chat, Drucksachen & Feed – alles im Design des Hauses.": "Control panel, menus, enquiries & chat, print & feed – all in the design of the house.",
+"Pflege, Sicherung, saisonale Anpassungen und ein Ansprechpartner, der Ihr Haus kennt.": "Maintenance, backups, seasonal updates and a contact person who knows your house.",
+"Bevor ein Gast Ihr Haus betritt, hat er sich längst entschieden: für Sie, für den Nachbarn oder für ein Portal. Das entscheidet sich an zwei Stellen: auf Ihrer Website und bei der Buchung.": "Before a guest enters your house, they have long since decided: for you, for the neighbour or for a portal. That decision is made in two places: on your website and at the booking.",
+"Hier entscheidet der Gast, ob er bleiben möchte: mit Ihren Fotos, Ihren Farben, Ihrem Ton.": "This is where the guest decides whether to stay: with your photos, your colours, your tone.",
+"Bevor ein Gast bucht, geht er einmal durch Ihr Haus: durch die Lobby, hinauf ins Zimmer, abends an die Bar und am nächsten Morgen zum Frühstück. Diesen Rundgang bauen wir für jedes Haus neu, mit Ihren Fotos und in den Farben, die in diesen Fotos stecken.": "Before a guest books, they walk through your house once: through the lobby, up to the room, to the bar in the evening and to breakfast the next morning. We build this tour anew for every house, with your photos and in the colours found in those photos.",
+"Der Gast bucht direkt bei Ihnen.": "The guest books directly with you.",
+"Was Gäste wissen wollen, steht auf der Seite. Der Chat antwortet rund um die Uhr.": "What guests want to know is on the page. The chat answers around the clock.",
+"Ihr Team führt die Website selbst.": "Your team runs the website itself.",
+"Wir führen einen detaillierten KI-Check durch, bevor die Seite online geht.": "We run a detailed AI check before the site goes online.",
+"Zu jeder Website entwickeln wir Werkzeuge, zugeschnitten auf Ihr Haus. Damit führt Ihr Team die Website und alles, was dazugehört, ganz intuitiv: Menükarten, Zimmerbeschreibungen, Preise, die Rezeption im Chat oder die Gästemappe. Alles hängt an einem System. Was Sie an einer Stelle ändern, passt sich überall von selbst an.": "For every website we develop tools tailored to your house. With them your team runs the website and everything that goes with it, intuitively: menus, room descriptions, prices, the reception in the chat or the guest folder. Everything hangs on one system. Whatever you change in one place adjusts itself everywhere.",
+"Was ein Hotel sonst bei mehreren Firmen einkauft, bauen wir als eins: eine Strategie, eine Gestaltung, ein technisches System und ein Team, das für das Ganze verantwortlich ist.": "What a hotel otherwise buys from several companies, we build as one: one strategy, one design, one technical system and one team responsible for the whole.",
+"Sichtbarkeit": "Visibility",
+"Gästebetreuung": "Guest care",
+"Gestaltet und programmiert, mit Ihrem Buchungssystem verbunden.": "Designed and programmed, connected to your booking system.",
+"· und was wir von Ihnen brauchen": "· and what we need from you"
 };
 TastySprache.regeln=[[/^(.*) auf dem Handy: klicken und darin scrollen$/,"$1 on the phone: click and scroll inside"],[/^(.*) auf dem Handy: klicken und darin ausprobieren$/,"$1 on the phone: click and try it out inside"],[/^(.*): klicken und darin scrollen$/,"$1: click and scroll inside"],[/^(.*): klicken und darin ausprobieren$/,"$1: click and try it out inside"]];
 TastySprache.chat={
@@ -1779,7 +1798,26 @@ TastySprache.chat={
 },
 "kontakt": {
 "a": "Write to us at {MAIL} and tell us about your restaurant. We look at it the way a guest sees it and tell you what a website can do there."
-}
+},
+"Vier Elemente.": "Four elements.",
+"Wir bauen für Hotels und Restaurants die Website und das System dahinter: aus der Welt des Hauses erzählt, lesbar für Gäste und die KI, die sie fragen.": "We build the website for hotels and restaurants and the system behind it: told from the world of the house, readable for guests and the AI they ask.",
+"Erzählt aus der Welt des Hauses, lesbar für Gäste und für die KI.": "Told from the world of the house, readable for guests and for AI.",
+"Schrift, Farben, Bilder und Texte stammen aus Ihrem Haus. Jede Zeile Code ist für Ihr Haus geschrieben.": "Type, colours, images and texts come from your house. Every line of code is written for your house.",
+"Kontrollpanel, Speisekarten, Anfragen & Chat, Drucksachen & Feed – alles im Design des Hauses.": "Control panel, menus, enquiries & chat, print & feed – all in the design of the house.",
+"Pflege, Sicherung, saisonale Anpassungen und ein Ansprechpartner, der Ihr Haus kennt.": "Maintenance, backups, seasonal updates and a contact person who knows your house.",
+"Bevor ein Gast Ihr Haus betritt, hat er sich längst entschieden: für Sie, für den Nachbarn oder für ein Portal. Das entscheidet sich an zwei Stellen: auf Ihrer Website und bei der Buchung.": "Before a guest enters your house, they have long since decided: for you, for the neighbour or for a portal. That decision is made in two places: on your website and at the booking.",
+"Hier entscheidet der Gast, ob er bleiben möchte: mit Ihren Fotos, Ihren Farben, Ihrem Ton.": "This is where the guest decides whether to stay: with your photos, your colours, your tone.",
+"Bevor ein Gast bucht, geht er einmal durch Ihr Haus: durch die Lobby, hinauf ins Zimmer, abends an die Bar und am nächsten Morgen zum Frühstück. Diesen Rundgang bauen wir für jedes Haus neu, mit Ihren Fotos und in den Farben, die in diesen Fotos stecken.": "Before a guest books, they walk through your house once: through the lobby, up to the room, to the bar in the evening and to breakfast the next morning. We build this tour anew for every house, with your photos and in the colours found in those photos.",
+"Der Gast bucht direkt bei Ihnen.": "The guest books directly with you.",
+"Was Gäste wissen wollen, steht auf der Seite. Der Chat antwortet rund um die Uhr.": "What guests want to know is on the page. The chat answers around the clock.",
+"Ihr Team führt die Website selbst.": "Your team runs the website itself.",
+"Wir führen einen detaillierten KI-Check durch, bevor die Seite online geht.": "We run a detailed AI check before the site goes online.",
+"Zu jeder Website entwickeln wir Werkzeuge, zugeschnitten auf Ihr Haus. Damit führt Ihr Team die Website und alles, was dazugehört, ganz intuitiv: Menükarten, Zimmerbeschreibungen, Preise, die Rezeption im Chat oder die Gästemappe. Alles hängt an einem System. Was Sie an einer Stelle ändern, passt sich überall von selbst an.": "For every website we develop tools tailored to your house. With them your team runs the website and everything that goes with it, intuitively: menus, room descriptions, prices, the reception in the chat or the guest folder. Everything hangs on one system. Whatever you change in one place adjusts itself everywhere.",
+"Was ein Hotel sonst bei mehreren Firmen einkauft, bauen wir als eins: eine Strategie, eine Gestaltung, ein technisches System und ein Team, das für das Ganze verantwortlich ist.": "What a hotel otherwise buys from several companies, we build as one: one strategy, one design, one technical system and one team responsible for the whole.",
+"Sichtbarkeit": "Visibility",
+"Gästebetreuung": "Guest care",
+"Gestaltet und programmiert, mit Ihrem Buchungssystem verbunden.": "Designed and programmed, connected to your booking system.",
+"· und was wir von Ihnen brauchen": "· and what we need from you"
 }
 };
 TastySprache.los();
