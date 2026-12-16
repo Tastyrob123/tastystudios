@@ -2318,7 +2318,15 @@ TastySprache.buch={
 "Der Eingang von KINILAW an der Strasse, ein Roller vor der Tür": "The KINILAW entrance on the street, a scooter by the door",
 "Eine Nische mit Sitzbank und Holztisch unter einem Bogen": "A niche with a bench and wooden table under an arch",
 "Die offene Küche von KINILAW am Mittag, ein Koch am Tresen": "The open KINILAW kitchen at midday, a cook at the counter",
-"Flyer und Aushang": "Flyer and poster"
+"Flyer und Aushang": "Flyer and poster",
+  "01 / 05 · Wer Ihre Seite liest": "01 / 05 · Who reads your site",
+  "02 / 05 · Woher die Gäste kommen": "02 / 05 · Where guests come from",
+  "03 / 05 · Wann Gäste vorbeischauen": "03 / 05 · When guests drop by",
+  "04 / 05 · Rezeption im Chat": "04 / 05 · Reception in the chat",
+  "04 / 05 · Der Gastgeber im Chat": "04 / 05 · The host in the chat",
+  "05 / 05 · Anfragen & Chat": "05 / 05 · Enquiries & chat",
+  "Die Werkzeuge im Kontrollpanel sind in drei Bündel geordnet. Jedes Bündel fasst die Werkzeuge für einen Bereich Ihres Hauses zusammen: Marketing, Sales und F&B.": "The tools in the control panel come in three bundles. Each bundle brings together the tools for one area of your hotel: Marketing, Sales and F&B.",
+  "Die Werkzeuge im Kontrollpanel sind in drei Bündel geordnet. Jedes Bündel fasst die Werkzeuge für einen Bereich Ihres Restaurants zusammen: Marketing, Sales und F&B.": "The tools in the control panel come in three bundles. Each bundle brings together the tools for one area of your restaurant: Marketing, Sales and F&B."
 };
 TastySprache.regeln=[[/^(.*) auf dem Handy: klicken und darin scrollen$/,"$1 on the phone: click and scroll inside"],[/^(.*) auf dem Handy: klicken und darin ausprobieren$/,"$1 on the phone: click and try it out inside"],[/^(.*): klicken und darin scrollen$/,"$1: click and scroll inside"],[/^(.*): klicken und darin ausprobieren$/,"$1: click and try it out inside"]];
 TastySprache.chat={
