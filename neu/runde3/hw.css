@@ -1,0 +1,92 @@
+/* 20 Fassungen für den Hintergrund im Auftakt der Werkzeug-Seiten (Robert 15.12.2026), mit ?wahl und ← → */
+.wz-auf .wz-auf__b.hw img{transform:none;transition:none}
+.hw [data-p]{translate:0 var(--py,0px)}
+.hw-voll{position:absolute;left:0;right:0;top:-10%;bottom:-10%;overflow:hidden}
+.hw-voll img,.hw-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hw-tief{top:-24%;bottom:-24%}
+.hw-zoom{position:absolute;inset:0;transform:scale(1.16);transition:transform 4s cubic-bezier(.16,1,.3,1)}
+.hw-da .hw-zoom{transform:none}
+.hw.hw-links::after{background:linear-gradient(90deg,rgba(6,7,13,.86) 0,rgba(6,7,13,.55) 40%,rgba(6,7,13,.1) 75%),linear-gradient(180deg,rgba(6,7,13,.2) 0,rgba(6,7,13,0) 35%,rgba(6,7,13,.7) 100%)}
+.hw.hw-rahmen::after{background:linear-gradient(90deg,rgba(6,7,13,.8) 0,rgba(6,7,13,.45) 38%,rgba(6,7,13,.05) 70%),linear-gradient(180deg,rgba(6,7,13,0) 50%,rgba(6,7,13,.75) 100%)}
+.hw.hw-dunkel::after{background:linear-gradient(90deg,rgba(6,7,13,.88) 0,rgba(6,7,13,.6) 45%,rgba(6,7,13,.4) 100%),linear-gradient(180deg,rgba(6,7,13,.3) 0,rgba(6,7,13,.85) 100%)}
+.hw.hw-gold img{filter:grayscale(1) sepia(.75) saturate(1.3) brightness(.72) contrast(1.05)}
+.hw.hw-gold::after{background:linear-gradient(180deg,rgba(40,28,10,.25),rgba(6,7,13,.78)),rgba(120,90,40,.12)}
+/* Auftritt */
+.hw .hw-e{opacity:0;transform:translate3d(0,140px,0);transition:opacity 1.2s var(--e1) var(--d,0ms),transform 2.2s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+.hw .hw-e--r{transform:translate3d(220px,0,0)}
+.hw .hw-e--l{transform:translate3d(-220px,0,0)}
+.hw .hw-e--o{transform:translate3d(0,-180px,0)}
+.hw .hw-e--u{transform:translate3d(0,180px,0)}
+.hw.hw-da .hw-e{opacity:1;transform:none}
+/* Rahmen */
+.hw-fr,.hw-bogen,.hw-b,.hw-d,.hw-pan,.hw-rech,.hw-kino,.hw-w,.hw-m,.hw-l{position:absolute;overflow:hidden;border:1px solid rgba(199,180,137,.32);background:#0d0d0b}
+.hw-fr img,.hw-bogen img,.hw-b img,.hw-d img,.hw-kino img,.hw-w img,.hw-m img,.hw-l img{width:100%;height:100%;object-fit:cover;display:block}
+.hw-k{position:relative;display:flex;align-items:center;gap:8px;height:38px;padding:0 18px;background:#16150f;border-bottom:1px solid rgba(199,180,137,.2)}
+.hw-k i{width:10px;height:10px;border-radius:50%;background:rgba(243,237,224,.2)}
+.hw-k span{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,224,.6)}
+.hw-pan img,.hw-rech img{display:block;width:100%;height:auto}
+.hw-fr{right:var(--rand);top:120px;width:58%;aspect-ratio:3/2;border-radius:24px}
+.hw-bogen{right:7%;top:110px;bottom:-4%;width:min(38vw,620px);border-radius:999px 999px 0 0;border-bottom:0}
+.hw-boegen{position:absolute;right:var(--rand);top:120px;bottom:-4%;width:62%}
+.hw-b{top:0;bottom:0;width:31%;border-radius:999px 999px 0 0;border-bottom:0}
+.hw-b:nth-child(1){left:0;top:16%}.hw-b:nth-child(2){left:34.5%;top:6%}.hw-b:nth-child(3){right:0;top:0}
+.hw-dip{position:absolute;right:var(--rand);top:110px;bottom:-6%;width:52%}
+.hw-d{top:0;width:48%;border-radius:22px}
+.hw-d:nth-child(1){left:0;top:12%;height:86%}.hw-d:nth-child(2){right:0;height:100%}
+.hw-pan{right:var(--rand);top:118px;width:68%;border-radius:20px}
+.hw-pan--1{width:54%;right:calc(var(--rand) + 22%);top:110px}
+.hw-pan--2{width:54%;right:calc(var(--rand) + 11%);top:190px}
+.hw-pan--3{width:54%;right:var(--rand);top:270px}
+.hw-pan--klein{top:auto;bottom:16%;width:34%}
+.hw-rech{right:calc(var(--rand) + 8%);top:116px;width:56%;border-radius:18px}
+.hw-handy{position:absolute;right:var(--rand);top:280px;width:min(17vw,250px);aspect-ratio:9/19.5;border-radius:34px;border:7px solid #17150f;overflow:hidden;background:#0d0c0a}
+.hw-handy img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.hw-handy--allein{top:120px;right:calc(var(--rand) + 4%);width:min(19vw,290px)}
+.hw-wand{position:absolute;left:-8%;right:-8%;top:-6%;bottom:-20%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;transform:rotate(-7deg)}
+.hw-w{position:relative;border-radius:16px;aspect-ratio:4/3}
+.hw-band{position:absolute;left:0;display:flex;gap:22px;width:max-content;animation:hw-lauf 70s linear infinite}
+.hw-band--1{top:13%;height:34%}
+.hw-band--2{top:52%;height:34%;animation-direction:reverse}
+.hw-l{position:relative;height:100%;aspect-ratio:4/3;border-radius:16px;flex:none}
+@keyframes hw-lauf{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
+.hw-mos{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;padding:10px}
+.hw-m{position:relative;border-radius:14px}
+.hw-kino{left:0;right:0;top:15%;height:52%;border-left:0;border-right:0}
+.hw-sprossen{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pointer-events:none}
+.hw-sprossen i{border-left:22px solid #0a0907;border-top:26px solid #0a0907;box-shadow:inset 0 1px 0 rgba(255,236,200,.1)}
+.hw-sprossen i:first-child{border-left-width:44px}
+.hw-sprossen::after{content:"";position:absolute;left:0;right:0;top:56%;height:22px;background:#0a0907}
+@media (max-width:860px){
+  .hw-fr,.hw-pan,.hw-rech,.hw-dip,.hw-boegen{width:86%;right:7%;top:90px}
+  .hw-bogen{width:70%;right:15%}
+  .hw-pan--1,.hw-pan--2,.hw-pan--3{width:80%}
+  .hw-pan--2{right:4%}.hw-pan--3{right:-6%}
+  .hw-handy{width:34vw;top:auto;bottom:34%}
+  .hw-handy--allein{top:90px;width:42vw}
+  .hw-wand{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw-pan--klein{width:60%;bottom:42%}
+}
+@media (prefers-reduced-motion:reduce){.hw [data-p]{translate:none}.hw .hw-e{opacity:1;transform:none;transition:none}.hw-zoom{transform:none}.hw-band{animation:none}}
+/* Umschalter */
+.hw-wahl{position:fixed;z-index:9999;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:999px;background:#f3ede0;color:#14120c;font-family:var(--mono);font-size:13px;letter-spacing:.06em;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);white-space:nowrap}
+.hw-wahl button{width:34px;height:34px;border-radius:50%;border:0;background:#14120c;color:#f3ede0;font-size:16px;cursor:pointer}
+.wz-auf .wz-auf__b.hw .hw-pan img,.wz-auf .wz-auf__b.hw .hw-rech img{position:static;inset:auto;width:100%;height:auto;object-fit:fill}
+/* Fassung 13 Werkzeug-Wand, fest im Auftakt (Robert 15.12.2026): zwei Reihen laufen langsam gegeneinander */
+.hw-wand--lauf{display:flex;flex-direction:column;gap:22px;grid-template-columns:none}
+.hw-wr{position:relative;overflow:visible}
+.hw-wz{display:flex;width:max-content;animation:hw-wand-lauf 110s linear infinite;will-change:transform}
+.hw-wr--2 .hw-wz{animation-direction:reverse}
+.hw-wand--lauf .hw-w{position:relative;flex:none;width:min(29vw - 16.5px,44vh);margin-right:22px;aspect-ratio:4/3}
+@keyframes hw-wand-lauf{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.3333%,0,0)}}
+@media (max-width:860px){.hw-wand--lauf .hw-w{width:calc(58vw - 11px)}}
+@media (prefers-reduced-motion:reduce){.hw-wz{animation:none}}
+/* Robert 15.12.2026: untere Reihe wieder weiter unten wie in Fassung 13, jede Reihe nimmt die halbe Höhe */
+.hw-wand--lauf .hw-wr{flex:1 1 0;min-height:0}
+/* Robert 15.12.2026: untere Reihe ein bisschen höher */
+.hw-wand--lauf .hw-wr--2{margin-top:-24vh}
+
+/* Robert 15.12.2026: leichte, gerade Tapete hinter den Bändern, sichtbar in den Lücken */
+.wz-auf__b.hw::before{content:"";position:absolute;inset:0;background:url(hg/tapete.svg) 50% 0/44px 64px repeat;opacity:.34;pointer-events:none}
+/* Robert 15.12.2026: echte Aufnahmen der Werkzeuge im Format des Bildschirms */
+.hw-wand--lauf .hw-w{aspect-ratio:16/10}
+.hw-wand--lauf .hw-w img{object-position:50% 0}

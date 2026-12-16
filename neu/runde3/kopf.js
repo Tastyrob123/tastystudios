@@ -53,7 +53,8 @@
    Seiten ohne feste Welt bekommen sie hier: Hotel-Unterseiten «hotel», Team die zuletzt gewählte. */
 (function () {
   var d = document.documentElement, wa = document.querySelector('.wahl');
-  var PAAR = {'01': 'restaurant', 'werkzeuge': 'werkzeuge-r', 'studio': 'studio-r', 'work': 'work-r'};
+  var PAAR = {'01': 'restaurant', 'index': 'restaurant', 'werkzeuge': 'werkzeuge-r', 'studio': 'studio-r', 'work': 'work-r',
+    'buendel-marketing': 'buendel-marketing-r', 'buendel-sales': 'buendel-sales-r', 'buendel-fb': 'buendel-fb-r'};   /* Bündel (Robert 16.12.2026: «Hotel öffnet sich nicht») */
   var BEIG = {'markenbuch': 'beigabe-markenbuch-r', 'gaestemappe': 'beigabe-tischkarte-r', 'mails': 'beigabe-mails-r', 'drucksachen': 'beigabe-drucksachen-r',
     'unterlagen': 'beigabe-unterlagen-r', 'feed': 'beigabe-feed-r', 'materialordner': 'beigabe-materialordner-r', 'aufkleber': 'beigabe-gutscheine-r'};
   var f = (location.pathname.split('/').pop() || '01.html').replace(/\.html$/, ''), h = f + '.html', g = f + '.html', k;
@@ -90,7 +91,7 @@
   }
   /* Seiten mit Hotel-Inhalt haben in der Restaurant-Welt ein Gegenstück (Robert 04.11.2026: «die komplette Seite umstellen, wenn ich auf Restaurant gehe»),
      gleiche Liste wie welt_r.py GEGEN. Team bleibt für beide gleich. */
-  var GEGEN = {'werkzeuge': 'werkzeuge-r', 'studio': 'studio-r', 'work': 'work-r', 'beigabe-markenbuch': 'beigabe-markenbuch-r', 'beigabe-gaestemappe': 'beigabe-tischkarte-r',
+  var GEGEN = {'werkzeuge': 'werkzeuge-r', 'studio': 'studio-r', 'work': 'work-r', 'buendel-marketing': 'buendel-marketing-r', 'buendel-sales': 'buendel-sales-r', 'buendel-fb': 'buendel-fb-r', 'beigabe-markenbuch': 'beigabe-markenbuch-r', 'beigabe-gaestemappe': 'beigabe-tischkarte-r',
     'beigabe-mails': 'beigabe-mails-r', 'beigabe-drucksachen': 'beigabe-drucksachen-r', 'beigabe-unterlagen': 'beigabe-unterlagen-r', 'beigabe-feed': 'beigabe-feed-r',
     'beigabe-materialordner': 'beigabe-materialordner-r', 'beigabe-aufkleber': 'beigabe-gutscheine-r'};
   /* die Hotel-Beigaben liegen unter beigaben/<ordner>/index.html (Werkbank-Seiten), ihr Gegenstück ist beigabe-*-r.html */

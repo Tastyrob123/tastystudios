@@ -117,3 +117,18 @@
   .ek01.flug .ek-strich{transform:scaleY(0);transition:transform 1.2s var(--ez) 1.3s}
   .ek01.flug.fliegt .ek-strich{transform:none}
 }
+
+/* ===== Robert/Anna 16.12.2026: Logos raus, die Kernaussage jeder Tafel gross, die Frage zur Website steht unter der Überschrift ===== */
+.ek-frage{margin:6px 0 0;font-family:var(--titel);font-weight:700;text-transform:uppercase;letter-spacing:.016em;line-height:1.04;font-size:clamp(1.7rem,2.6vw,2.7rem);color:#fff;text-wrap:balance}
+.ek-frage-p{margin:-4px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,1.55vw,24px);line-height:1.34;color:rgba(255,255,255,.8);max-width:28em;text-wrap:balance}
+.ee-kern{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;color:#f3ede0;text-wrap:pretty}
+.ee-seite h4{min-height:0}
+@media (min-width:861px){
+  .ek01.flug .ee-kern{opacity:0;transform:translate(var(--fx,0),0);transition:transform 1.4s var(--ez) .55s,opacity .6s ease .55s}
+  .ek01.flug.fliegt .ee-kern{opacity:1;transform:none}
+  .ek01 .ee-kern{--fx:calc(var(--r) * 200px)}
+}
+@media (prefers-reduced-motion:reduce){.ek01.flug .ee-kern{opacity:1!important;transform:none!important}}
+.ek-frage{margin-top:clamp(14px,1.6vw,26px)}
+@media (min-width:861px){.ee-kern{min-height:5.2em}}
+.ee-zeilen dt,.ee-zeilen dd{white-space:normal}

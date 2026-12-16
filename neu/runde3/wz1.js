@@ -54,7 +54,7 @@
   function schliesse() { if (eintrag) history.back(); else zu(); }
   addEventListener('popstate', function () { if (eintrag) { eintrag = false; zu(); } });
   $$('[data-oeffne]').forEach(function (b) {
-    b.addEventListener('click', function () { var h = b.closest('article').querySelector('.wv-name'); oeffne(b.dataset.oeffne, h ? h.textContent : ''); });
+    b.addEventListener('click', function () { var a = b.closest('article'), h = a && a.querySelector('.wv-name'); oeffne(b.dataset.oeffne, h ? h.textContent : (b.dataset.name || b.textContent)); });
   });
   fenster.querySelector('.wv-zu').addEventListener('click', schliesse);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !fenster.hidden) schliesse(); });

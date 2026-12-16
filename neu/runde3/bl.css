@@ -1,0 +1,152 @@
+/* Bündel-Seiten (Robert 15.12.2026): je Bündel eine kleine Seite, jedes Werkzeug mit Bild, Text und Beispiel aus dem Kontrollpanel */
+.bl-seite{--bl-gold:#c9b083;--bl-linie:rgba(199,180,137,.22);background:#07080c;color:#f3ede0}
+.bl-mono{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--bl-gold);margin:0}
+.bl-mono i{display:inline-block;width:40px;height:1px;background:currentColor;margin-right:14px;vertical-align:middle;opacity:.7}
+/* Auftakt */
+.bl-auf{position:relative;min-height:100svh;display:grid;align-items:end;padding:180px 0 clamp(80px,8vw,140px);overflow:hidden;overflow:clip;isolation:isolate}
+.bl-auf-hg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bl-fen{position:absolute;right:clamp(16px,2.4vw,44px);top:clamp(110px,9vw,150px);width:min(1500px,74vw);border:1px solid rgba(199,180,137,.34);border-radius:22px;overflow:hidden;background:#0d0d0b;translate:0 var(--hy,0px);box-shadow:inset 0 1px 0 rgba(255,236,200,.22)}
+.bl-fen-k{position:relative;display:flex;align-items:center;gap:8px;height:42px;padding:0 20px;background:#16150f;border-bottom:1px solid rgba(199,180,137,.2)}
+.bl-fen-k i{width:11px;height:11px;border-radius:50%;background:rgba(243,237,224,.2)}
+.bl-fen-k span{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,224,.62)}
+.bl-fen img{display:block;width:100%;height:auto}
+.bl-auf-hg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080c 0,rgba(7,8,12,.94) 26%,rgba(7,8,12,.55) 50%,rgba(7,8,12,.2) 72%,rgba(7,8,12,.1) 100%),linear-gradient(180deg,rgba(7,8,12,0) 40%,rgba(7,8,12,.8) 82%,#07080c 100%)}
+.bl-auf-t{position:relative;width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
+.bl-zur{display:inline-flex;align-items:center;gap:10px;margin-bottom:38px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,237,224,.72);text-decoration:none;transition:color .4s var(--e1)}
+.bl-zur:hover{color:#f3ede0}
+.bl-zur i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--bl-linie)}
+.bl-zur svg,.bl-wk-o svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bl-titel{font-family:var(--titel);font-weight:700;text-transform:uppercase;font-size:clamp(110px,15vw,240px);line-height:.86;letter-spacing:.005em;margin:.14em 0 .16em;color:#f3ede0}
+.bl-lead{font-size:clamp(19px,1.6vw,24px);line-height:1.5;max-width:34em;margin:0;color:rgba(243,237,224,.88)}
+.bl-im{margin:34px 0 0;font-family:var(--mono);font-size:13px;line-height:1.9;letter-spacing:.14em;text-transform:uppercase;color:var(--bl-gold);max-width:56em}
+.bl-im small{display:block;font-size:13px;color:rgba(243,237,224,.5)}
+/* Kapitel je Werkzeug */
+.bl-kap{padding:clamp(90px,9vw,170px) 0;border-top:1px solid rgba(199,180,137,.1);overflow:hidden;overflow:clip}
+.bl-kap-in{max-width:var(--max);margin:0 auto;padding:0 var(--rand);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(44px,5.4vw,104px);align-items:center}
+.bl-kap--r .bl-kap-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.bl-kap--r .bl-kap-b{order:2}
+.bl-kap-b{display:grid}
+.bl-bild{margin:0;border-radius:20px;overflow:hidden;border:1px solid rgba(199,180,137,.28);background:#0b0b0a;translate:0 var(--py,0px)}
+.bl-bild img{display:block;width:100%;height:auto}
+.bl-bild--schmal{width:min(100%,440px);justify-self:center}
+.bl-h{font-family:var(--titel);font-weight:700;text-transform:uppercase;font-size:clamp(48px,5.4vw,88px);line-height:.92;margin:.32em 0 .36em;color:#f3ede0}
+.bl-kap-lead{font-size:clamp(18px,1.4vw,21px);line-height:1.55;margin:0;color:rgba(243,237,224,.88)}
+.bl-pkt{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--bl-linie)}
+.bl-pkt li{position:relative;padding:14px 0 14px 30px;border-bottom:1px solid var(--bl-linie);font-size:16px;line-height:1.5;color:rgba(243,237,224,.78)}
+.bl-pkt li::before{content:"";position:absolute;left:0;top:25px;width:14px;height:1px;background:var(--bl-gold)}
+.bl-bsp{margin-top:28px;padding:20px 22px 22px;border:1px solid var(--bl-linie);border-radius:16px;background:rgba(255,255,255,.03)}
+.bl-bsp small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bl-gold)}
+.bl-bsp p{margin:10px 0 0;font-size:16px;line-height:1.55;color:rgba(243,237,224,.8)}
+.bl-fuss{margin-top:32px}
+/* Die anderen Bündel */
+.bl-weiter{padding:clamp(100px,9vw,170px) 0 clamp(120px,10vw,190px);border-top:1px solid rgba(199,180,137,.12)}
+.bl-weiter-in{max-width:var(--max);margin:0 auto;padding:0 var(--rand)}
+.bl-weiter-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2vw,32px);margin-top:30px}
+.bl-wk{position:relative;display:grid;grid-template-rows:auto 1fr;border:1px solid rgba(199,180,137,.26);border-radius:22px;overflow:hidden;background:#0e0e0c;color:inherit;text-decoration:none}
+.bl-wk-b{display:block;overflow:hidden;aspect-ratio:16/9}
+.bl-wk-b img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--e1)}
+.bl-wk:hover .bl-wk-b img{transform:scale(1.04)}
+.bl-wk-t{display:block;padding:26px 96px 30px 28px}
+.bl-wk-t small{display:block;font-family:var(--mono);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--bl-gold)}
+.bl-wk-t b{display:block;font-family:var(--titel);font-weight:700;text-transform:uppercase;font-size:clamp(44px,4.4vw,68px);line-height:.95;margin:.25em 0 .3em}
+.bl-wk-t span{display:block;font-size:15px;line-height:1.5;color:rgba(243,237,224,.66)}
+.bl-wk-o{position:absolute;right:26px;bottom:30px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f3ede0;color:#14130f;transition:transform .6s var(--e1)}
+.bl-wk:hover .bl-wk-o{transform:translateX(4px)}
+.bl-schluss{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
+/* Auftritt: Texte steigen auf, Bilder fliegen von ihrer Seite herein, das Fenster im Auftakt schwebt von unten ein */
+.bl-js [data-bl]{opacity:0;transition:opacity .9s var(--e1) calc(var(--i,0) * 90ms),transform 1.5s var(--e1) calc(var(--i,0) * 90ms)}
+.bl-js [data-bl="u"]{transform:translate3d(0,48px,0)}
+.bl-js [data-bl="l"]{transform:translate3d(-160px,40px,0) scale(.95)}
+.bl-js [data-bl="r"]{transform:translate3d(160px,40px,0) scale(.95)}
+.bl-js [data-bl="h"]{transform:translate3d(0,180px,0);transition:opacity 1.4s var(--e1),transform 2.4s cubic-bezier(.19,1,.22,1)}
+.bl-js [data-bl].da{opacity:1;transform:none}
+@media (max-width:860px){
+  .bl-auf{padding-top:140px}
+  .bl-fen{width:150vw;right:-60vw;top:100px}
+  .bl-auf-hg::after{background:linear-gradient(180deg,rgba(7,8,12,.5) 0,rgba(7,8,12,.75) 40%,#07080c 78%)}
+  .bl-titel{font-size:clamp(76px,22vw,140px)}
+  .bl-kap-in,.bl-kap--r .bl-kap-in{grid-template-columns:minmax(0,1fr);gap:36px}
+  .bl-kap--r .bl-kap-b{order:0}
+  .bl-weiter-r{grid-template-columns:minmax(0,1fr)}
+  .bl-js [data-bl="l"],.bl-js [data-bl="r"]{transform:translate3d(0,60px,0) scale(.97)}
+}
+@media (prefers-reduced-motion:reduce){.bl-js [data-bl]{opacity:1;transform:none;transition:none}.bl-fen,.bl-bild{translate:none}}
+/* Schrift des Panels darf nie durch Titel und Text scheinen */
+.bl-auf-hg::after{background:linear-gradient(90deg,#07080c 0,rgba(7,8,12,.96) 30%,rgba(7,8,12,.78) 52%,rgba(7,8,12,.4) 74%,rgba(7,8,12,.22) 100%),linear-gradient(180deg,rgba(7,8,12,0) 30%,rgba(7,8,12,.86) 70%,#07080c 100%)}
+@media (max-width:860px){.bl-auf-hg::after{background:linear-gradient(180deg,rgba(7,8,12,.55) 0,rgba(7,8,12,.82) 38%,#07080c 72%)}}
+/* Prüfung 15.12.2026: Auftakt-Schrift erscheint ohne Weg (nichts kreuzt sich), Fenster bleibt im Auftakt, weniger Leerraum auf breiten Bildschirmen */
+.bl-js .bl-auf-t [data-bl]{transform:none}
+.bl-fen{max-height:calc(100% - clamp(110px,9vw,150px) - 60px)}
+.bl-kap{padding:clamp(80px,7vw,120px) 0}
+.bl-weiter{padding-top:clamp(80px,7vw,120px)}
+.bl-titel{margin:.3em 0 .3em}
+.bl-h{line-height:1.04}
+.bl-h{line-height:1.1}
+/* Kapitel mit Bühne aus dem Werkzeuge-Bereich (Robert 15.12.2026): ohne Rahmen, die Stücke stehen frei */
+.bl-bild.bl-bu{border:0;border-radius:0;background:none;overflow:visible}
+.bl-kap{--bu-glanz:rgba(148,128,85,.3)}
+[data-haus="kinilaw"] .bl-kap{--bu-glanz:rgba(138,90,59,.36)}
+.bl-fokus-b .bu-mk-a .bu-stw,.bl-fokus-b .bu-mk-c .bu-stw,.bl-fokus-b .bu-mk-d .bu-stw,.bl-fokus-b .bu-mk-e .bu-stw{opacity:.3}
+
+/* Robert 16.12.2026, 21:40: hinter jedem Kapitel das geöffnete Werkzeug als Fenster, wie auf der Werkzeuge-Seite. Schwebt beim Erreichen des Kapitels ein, dunkel abgedeckt, auf der Textseite am dunkelsten */
+.bl-kap{position:relative;isolation:isolate}
+.bl-hg{position:absolute;z-index:-1;left:clamp(16px,2.4vw,44px);right:clamp(16px,2.4vw,44px);top:clamp(26px,2.6vw,48px);bottom:0;overflow:hidden;pointer-events:none;
+  border:1px solid rgba(199,180,137,.3);border-bottom:0;border-radius:22px 22px 0 0;background:#0d0d0b;box-shadow:inset 0 1px 0 rgba(255,236,200,.2);
+  -webkit-mask:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);
+  opacity:0;transform:translate3d(0,140px,0) scale(.97);transform-origin:50% 0;transition:opacity 1.4s cubic-bezier(.4,0,.2,1),transform 2.4s cubic-bezier(.19,1,.22,1)}
+.bl-hg.an{opacity:1;transform:none}
+.bl-hg-k{position:relative;z-index:2;display:flex;align-items:center;gap:8px;height:42px;padding:0 20px;background:#16150f;border-bottom:1px solid rgba(199,180,137,.2)}
+.bl-hg-k i{width:11px;height:11px;border-radius:50%;background:rgba(243,237,224,.2)}
+.bl-hg-k span{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,224,.62)}
+.bl-hg img{display:block;width:100%;height:calc(100% - 42px);object-fit:cover;object-position:50% 0}
+.bl-hg::after{content:"";position:absolute;inset:42px 0 0;z-index:1;background:linear-gradient(180deg,rgba(7,8,12,.42) 0,rgba(7,8,12,.72) 55%,rgba(7,8,12,.9) 100%)}
+.bl-hg::before{content:"";position:absolute;inset:42px 0 0;z-index:1;background:linear-gradient(90deg,rgba(7,8,12,0) 30%,rgba(7,8,12,.72) 47%,rgba(7,8,12,.95) 58%,rgba(7,8,12,.97) 100%)}
+.bl-kap--r .bl-hg::before{background:linear-gradient(270deg,rgba(7,8,12,0) 30%,rgba(7,8,12,.72) 47%,rgba(7,8,12,.95) 58%,rgba(7,8,12,.97) 100%)}
+@media (max-width:860px){.bl-hg{display:none}}
+@media (prefers-reduced-motion:reduce){.bl-hg{opacity:1;transform:none;transition:none}}
+
+/* Robert 16.12.2026, 22:15: Werkzeug-Hintergrund ein Stück höher und leiser, damit Bühne und Sticker davor klar stehen */
+.bl-hg{top:clamp(6px,.8vw,14px)}
+.bl-hg img{opacity:.48}
+.bl-hg::after{background:linear-gradient(180deg,rgba(7,8,12,.6) 0,rgba(7,8,12,.8) 50%,rgba(7,8,12,.93) 100%)}
+.bl-hg::before{background:linear-gradient(90deg,rgba(7,8,12,.42) 0,rgba(7,8,12,.42) 30%,rgba(7,8,12,.78) 47%,rgba(7,8,12,.95) 58%,rgba(7,8,12,.97) 100%)}
+.bl-kap--r .bl-hg::before{background:linear-gradient(270deg,rgba(7,8,12,.42) 0,rgba(7,8,12,.42) 30%,rgba(7,8,12,.78) 47%,rgba(7,8,12,.95) 58%,rgba(7,8,12,.97) 100%)}
+/* Robert 16.12.2026: Überschriften der Bündel rollen ein wie auf der Werkzeug-Startseite (Zeile schiebt sich aus der Maske hoch) */
+.bl-js .bl-titel[data-bl],.bl-js .bl-h[data-bl]{opacity:1;transform:none;transition:none}
+/* Robert 16.12.2026: Überschriften kommen von rechts nach links zusammen wie «Marketing · Sales · F&B» auf der Werkzeug-Startseite, nicht von unten */
+.bl-titel .z,.bl-h .z{display:block}
+.bl-titel .z>span,.bl-h .z>span{display:block}
+.bl-w{display:inline-block;white-space:nowrap}
+.bl-l{display:inline-block}
+.bl-js .bl-titel .z>span,.bl-js .bl-h .z>span{opacity:0;transition:opacity 1.3s cubic-bezier(.22,.8,.2,1)}
+.bl-js .bl-l{transform:translate3d(calc(var(--dx,0px) + var(--k,0px)),0,0);transition:none}
+.bl-js .voll .bl-l{transition:transform 1.3s cubic-bezier(.22,.8,.2,1)}
+.bl-js .voll .z>span{opacity:1}
+.bl-js .voll .bl-l{transform:translate3d(var(--k,0px),0,0)}
+@media (prefers-reduced-motion:reduce){.bl-js .bl-titel .z>span,.bl-js .bl-h .z>span{opacity:1;transition:none}.bl-js .bl-l{transform:none;transition:none}}
+/* Fenster zwischen den Kapiteln (Robert 16.12.2026): Bild liegt unter allem, die Kapitel decken mit dem Seitengrund ab */
+main.bl-seite{isolation:isolate}
+.bl-seite>section:not(.fen){background-color:#07080c}
+/* KINILAW-Fotos sind hell: ein Schleier hält den Satz im Fenster lesbar */
+.bl-seite[data-haus="kinilaw"] .fen__b::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.28),rgba(7,8,12,.5))}
+/* Robert 16.12.2026: viel mehr Schatten über allen Fenstern, damit sie nicht hell aus der dunklen Seite fallen */
+.bl-seite .fen__b::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 50% 50%,rgba(7,8,12,.38) 0%,rgba(7,8,12,.62) 70%,rgba(7,8,12,.8) 100%),rgba(7,8,12,.22)}
+.bl-seite[data-haus="kinilaw"] .fen__b::after{background:radial-gradient(120% 85% at 50% 50%,rgba(7,8,12,.5) 0%,rgba(7,8,12,.72) 70%,rgba(7,8,12,.86) 100%),rgba(7,8,12,.26)}
+/* Kapitel vor einem Fenster: Rahmen endet mit Luft über dem Fenster */
+.bl-kap:has(+.fen) .bl-hg{bottom:clamp(56px,5vw,84px)}
+/* Kapitel decken jetzt ab: sie legen sich nicht mehr über das Kapitel davor (nur über ein Fenster) */
+.bl-seite>.bl-kap+.bl-kap,.bl-seite>.bl-kap+.bl-weiter{margin-top:0}
+/* Rahmen jedes Kapitels endet mit Luft über dem nächsten Abschnitt */
+.bl-seite>.bl-kap .bl-hg{bottom:clamp(40px,3.6vw,64px)}
+.bl-kap:has(+.fen) .bl-hg{bottom:clamp(56px,5vw,84px)}
+/* Buchstaben dürfen beim Zusammenziehen über den Zeilenrahmen hinaus, nichts wird gekappt */
+.bl-titel.zl .z,.bl-h.zl .z,.bl-titel .z,.bl-h .z{overflow:visible}
+.bl-titel,.bl-h{transform:none!important;translate:none!important}
+/* Robert 17.12.2026: «Man ist dort überall zu lange» — alles erscheint in rund der halben Zeit */
+.bl-js [data-bl]{transition:opacity .45s var(--e1) calc(var(--i,0) * 45ms),transform .7s cubic-bezier(.16,1,.3,1) calc(var(--i,0) * 45ms)}
+.bl-js [data-bl="u"]{transform:translate3d(0,24px,0)}
+.bl-js [data-bl="h"]{transform:translate3d(0,70px,0);transition:opacity .5s var(--e1),transform .9s cubic-bezier(.16,1,.3,1)}
+.bl-hg{transform:translate3d(0,50px,0) scale(.99);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.bl-js .bl-h .z>span{transition:opacity .6s cubic-bezier(.22,.8,.2,1)}
+.bl-js .bl-h.voll .bl-l{transition:transform .7s cubic-bezier(.22,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.bl-js [data-bl],.bl-hg{opacity:1;transform:none;transition:none}}

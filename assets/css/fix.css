@@ -102,3 +102,10 @@ html body .s-wzg .c-tag{white-space:normal;overflow-wrap:anywhere;line-height:1.
 html body .br-url{width:94%;padding:5px 8px}
 html body .br-url em{font-size:11px}
 }
+
+/* Prüfpunkt 21: Luft zwischen den zwei Titelzeilen (Umlaut-Punkte berührten die Zeile darüber) */
+html body .fen__t .z,html body .fen__t .z>span,html body .s-web__t .zl .z,html body .s-web__t .zl .z>span{line-height:1.14}
+/* Prüfpunkt 48: Bildschirm reicht 2 px unter den Laptop-Rahmen, damit am halb durchsichtigen Lochrand kein heller Grund durchscheint */
+html body .lo--lap-loch .lo-schirm,html body .lo--lap-loch-zu .lo-schirm{height:calc(var(--sh) + 2px)}
+/* Prüfpunkt 18: am Handy wächst die Chat-Antwort mit dem Text, statt den Platz der ganzen Antwort leer vorzuhalten */
+@media (max-width:860px){html body .kv .wd:not(.da),html body .kv [data-strom] li:not(.da),html body .kv [data-strom] p:not(.da),html body .kv [data-strom]:not(.da){display:none}}
