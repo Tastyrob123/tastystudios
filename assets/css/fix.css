@@ -109,3 +109,9 @@ html body .fen__t .z,html body .fen__t .z>span,html body .s-web__t .zl .z,html b
 html body .lo--lap-loch .lo-schirm,html body .lo--lap-loch-zu .lo-schirm{height:calc(var(--sh) + 2px)}
 /* Prüfpunkt 18: am Handy wächst die Chat-Antwort mit dem Text, statt den Platz der ganzen Antwort leer vorzuhalten */
 @media (max-width:860px){html body .kv .wd:not(.da),html body .kv [data-strom] li:not(.da),html body .kv [data-strom] p:not(.da),html body .kv [data-strom]:not(.da){display:none}}
+
+/* 19.12.2026 Anna: Text unter «Das Design» / «Die Buchung» in der Seitenschrift statt Cormorant */
+.ek .ee-kern{font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(16.5px,1.2vw,19px);line-height:1.5}
+.ek .ee-zeilen{font-family:'Instrument Sans',sans-serif;font-weight:400;font-size:clamp(14.5px,1.05vw,16px)}
+.ek .ee-zeilen .ee-dir,.ek .ee-zeilen div.ee-dir{font-weight:500;font-size:clamp(15px,1.1vw,17px)}
+@media (min-width:861px){.ek .ee-kern{min-height:4.5em}}
