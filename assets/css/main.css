@@ -190,7 +190,7 @@ ul,ol{list-style:none}
 /* Logo-Maske: einfarbiges Zeichen eines Hauses auf einer inneren Lage */
 .firma{display:block;position:relative;isolation:isolate;height:var(--e,30px);width:calc(var(--e,30px)*var(--w,3));opacity:.92}
 .firma::before{content:'';position:absolute;inset:0;background:currentColor;-webkit-mask:var(--m) left center/contain no-repeat;mask:var(--m) left center/contain no-repeat}
-.t{display:block;aspect-ratio:1744/1688;background:currentColor;-webkit-mask:url('../../assets/t.svg') center/contain no-repeat;mask:url('../../assets/t.svg') center/contain no-repeat}
+.t{display:block;aspect-ratio:1744/1688;background:currentColor;-webkit-mask:url('../../assets/anker.svg') center/contain no-repeat;mask:url('../../assets/anker.svg') center/contain no-repeat}
 
 /* ---------- Leiste: eine schmale Insel in der Mitte, Sprache links in der Ecke, Projekt rechts in der Ecke ---------- */
 .nav{position:fixed;z-index:60;top:22px;left:0;right:0;display:flex;justify-content:center;padding:0 var(--rand);pointer-events:none;transition:transform .6s var(--e2)}
@@ -270,7 +270,7 @@ ul,ol{list-style:none}
 .laufband.laeuft .laufband__zug{animation-play-state:running;will-change:transform}
 @media(hover:hover){.laufband:hover .laufband__zug{animation-play-state:paused}}
 .laufband li{flex:none;display:flex;align-items:center;gap:clamp(22px,2.6vw,44px);padding-right:clamp(22px,2.6vw,44px);font-family:var(--titel);font-weight:700;font-size:clamp(1.15rem,1.6vw,1.5rem);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-.laufband li::after{content:'';width:15px;aspect-ratio:1744/1688;background:currentColor;opacity:.5;-webkit-mask:url('../../assets/t.svg') center/contain no-repeat;mask:url('../../assets/t.svg') center/contain no-repeat}
+.laufband li::after{content:'';width:15px;aspect-ratio:1744/1688;background:currentColor;opacity:.5;-webkit-mask:url('../../assets/anker.svg') center/contain no-repeat;mask:url('../../assets/anker.svg') center/contain no-repeat}
 .laufband__zeile{text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(11,12,16,.55);padding-bottom:12px}
 .laufband--dunkel .laufband__zeile{color:var(--taupe)}
 .laufband--logos li{height:clamp(44px,5vw,68px);padding-right:clamp(50px,6vw,110px);gap:0}
@@ -503,7 +503,7 @@ ul,ol{list-style:none}
 .fuss__band.laeuft ul{animation-play-state:running;will-change:transform}
 .fuss__band li{flex:none;display:flex;align-items:center;gap:clamp(26px,3.4vw,60px);padding-right:clamp(26px,3.4vw,60px);font-family:var(--titel);font-weight:700;font-size:clamp(4.2rem,14vw,14.5rem);line-height:.95;text-transform:uppercase;color:var(--creme);white-space:nowrap}
 .fuss__band li:nth-child(even){color:transparent;-webkit-text-stroke:1.5px rgba(235,219,206,.55)}
-.fuss__band li::after{content:'';width:.42em;aspect-ratio:1744/1688;background:var(--creme);-webkit-mask:url('../../assets/t.svg') center/contain no-repeat;mask:url('../../assets/t.svg') center/contain no-repeat}
+.fuss__band li::after{content:'';width:.42em;aspect-ratio:1744/1688;background:var(--creme);-webkit-mask:url('../../assets/anker.svg') center/contain no-repeat;mask:url('../../assets/anker.svg') center/contain no-repeat}
 .fuss__mitte{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,80px);align-items:center;max-width:var(--max);margin:0 auto;padding:clamp(10px,2vw,30px) var(--rand) 0}
 .fuss__wege a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(14px,1.8vw,26px) 0;border-bottom:1px solid rgba(235,219,206,.2);font-family:var(--titel);font-weight:700;font-size:clamp(2rem,4.6vw,4.4rem);line-height:1;letter-spacing:.012em;text-transform:uppercase;color:#fff}
 .fuss__wege a:first-child{border-top:1px solid rgba(235,219,206,.2)}
