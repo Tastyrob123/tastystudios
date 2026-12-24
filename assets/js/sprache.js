@@ -14,13 +14,24 @@
   var basis = me && me.src ? me.src.replace(/[^\/]*$/, '') : '';
 
   S.setze = function (z) {
-    try { localStorage.setItem(KEY, z); } catch (e) {}
+    var zu = false; try { localStorage.setItem(KEY, z); zu = localStorage.getItem(KEY) !== z; } catch (e) { zu = true; }
     if ((z === 'en') === en) return;
     var u = location.pathname + location.search.replace(/([?&])lang=[a-z]+&?/, '$1').replace(/[?&]$/, '') + location.hash;
+    if (zu) { location.replace(location.pathname + '?' + location.search.slice(1).split('&').filter(function (x) { return x && !/^lang=/.test(x); }).concat('lang=' + z).join('&') + location.hash); return; }   /* Speicher gesperrt: die Wahl steht in der Adresse */
     if (u === location.pathname + location.search + location.hash) location.reload(); else location.replace(u);
   };
   /* Umschalter in der Leiste der Agentur-Seite (kopf.js) meldet die Wahl */
   addEventListener('tasty-sprache', function (e) { S.setze(e.detail); });
+
+  /* Speicher gesperrt: Englisch geht beim Klick auf die nächste Seite in der Adresse mit (24.12.2026) */
+  if (en) {
+    var gemerkt = false; try { gemerkt = localStorage.getItem(KEY) === 'en'; } catch (e) {}
+    if (!gemerkt) document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'), h = a && a.getAttribute('href');
+      if (!h || /^(#|[a-z]+:|\/\/)/i.test(h) || /[?&]lang=/.test(h)) return;
+      var t = h.split('#'); a.setAttribute('href', t[0] + (t[0].indexOf('?') < 0 ? '?' : '&') + 'lang=en' + (t[1] ? '#' + t[1] : ''));
+    });
+  }
 
   /* Eigener Umschalter, wo die Seite keinen hat */
   function knopf() {

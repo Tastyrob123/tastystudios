@@ -224,6 +224,21 @@
     f.setAttribute('data-betreff', anl[0]);
     var t = f.querySelector('[name="text"]'); if (t && !t.value) t.value = anl[1];
   });
+  /* Kontakt und Impressum haben keinen Umschalter: war zuletzt Restaurant gewählt, führen ihre Wege in diese Fassung zurück (24.12.2026) */
+  (function () {
+    if (document.querySelector('.wahl') || !/\/(contact|legal)\.html$/.test(location.pathname)) return;
+    var welt = null, q = /[?&]welt=(hotel|gastro)\b/.exec(location.search); try { welt = localStorage.getItem('tasty-welt'); } catch (e) {}
+    if (q) welt = q[1];
+    if (welt !== 'gastro') return;
+    alle('a[href]').forEach(function (a) {
+      var h = a.getAttribute('href');
+      if (/^(\.\/|index\.html)(#.*)?$/.test(h)) h = h.replace(/^(\.\/|index\.html)/, 'restaurant.html');
+      else h = h.replace(/^(werkzeuge|studio|work|buendel-fb|buendel-sales|buendel-marketing)\.html/, '$1-r.html');
+      if (q) h = h.replace(/^((?:\.\/)?(?:team|contact|legal)\.html)(#.*)?$/, '$1?welt=gastro$2');
+      a.setAttribute('href', h);
+    });
+  })();
+
   /* Formular (Robert 04.11.2026: «direkt von der Website aus in mein Postfach, ohne Zwischenschritt»): schickt die Anfrage an
      tasty-besuche.vercel.app/api/anfrage, der Dienst mailt sie an robert@tasty-studios.de. Gespeichert wird nichts.
      Geht das schief (kein Netz, Dienst aus), öffnet sich wie früher eine fertige Mail im Mailprogramm, damit keine Anfrage verloren geht. */
@@ -233,6 +248,8 @@
     falle.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;opacity:0';
     f.appendChild(falle);
     var quittung = f.querySelector('.form__quittung'), knopf = f.querySelector('[type="submit"]'), laeuft = false;
+    if (quittung) quittung.setAttribute('aria-live', 'polite');
+    f.addEventListener('input', function () { if (!(knopf && knopf.disabled)) f.classList.remove('fertig'); });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (laeuft) return;
@@ -243,21 +260,29 @@
       function perMail() {
         var z = [(L ? 'Haus oder Marke: ' : 'Property or brand: ') + w('property'), 'Website: ' + w('website'), (L ? 'Was soll sich ändern: ' : 'What to change: ') + wahl.join(', '), '', w('text'), '', w('name'), w('mail')];
         location.href = 'mailto:robert@tasty-studios.de?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(z.join('\n'));
-        if (quittung) quittung.textContent = 'robert@tasty-studios.de';
+        if (quittung) quittung.textContent = L ? 'Wir haben keine Bestätigung, dass Ihre Anfrage angekommen ist. Ihr Mailprogramm öffnet sich mit dem fertigen Text. Öffnet es sich nicht, schreiben Sie bitte an robert@tasty-studios.de.' : 'We have no confirmation that your message arrived. Your mail program opens with the finished text. If it does not open, please write to robert@tasty-studios.de.';
         f.classList.add('fertig');
       }
-      if (!w('text') && !w('property') && !w('name')) { var t = f.querySelector('[name="text"]'); if (t) t.focus(); return; }
+      /* ohne Inhalt oder ohne Adresse für die Antwort: sagen, was fehlt (24.12.2026) */
+      var fehlt = !w('text') && !w('property') && !w('name') ? 'text' : (!w('mail') ? 'mail' : '');
+      if (fehlt) {
+        if (quittung) quittung.textContent = fehlt === 'mail' ? (L ? 'Bitte tragen Sie Ihre E-Mail-Adresse ein, damit wir Ihnen antworten können.' : 'Please enter your email address so we can reply.')
+          : (L ? 'Bitte schreiben Sie uns kurz etwas zu Ihrem Haus.' : 'Please tell us briefly about your house.');
+        f.classList.add('fertig');
+        var t = f.querySelector('[name="' + fehlt + '"]'); if (t) t.focus(); return;
+      }
       if (!window.fetch) return perMail();
       laeuft = true; if (knopf) knopf.setAttribute('aria-busy', 'true');
+      var stopp = window.AbortController ? new AbortController() : null, uhr = setTimeout(function () { if (stopp) stopp.abort(); }, 20000);
       fetch('https://besuche.tastystudios.ch/api/anfrage', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        signal: stopp ? stopp.signal : undefined, method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ betreff: betreff, property: w('property'), website: w('website'), wahl: wahl, text: w('text'), name: w('name'), mail: w('mail'), firma2: falle.value, seite: location.href.split('#')[0] })
       }).then(function (r) { return r.ok ? r.json() : { ok: false }; }).then(function (d) {
         if (!d || !d.ok) throw new Error('nicht angekommen');
         if (quittung) quittung.textContent = L ? 'Danke, Ihre Anfrage ist angekommen. Robert meldet sich bei Ihnen.' : 'Thank you, your message has arrived. Robert will get back to you.';
         f.classList.add('fertig');
         if (knopf) knopf.disabled = true;
-      }).catch(perMail).then(function () { laeuft = false; if (knopf) knopf.removeAttribute('aria-busy'); });
+      }).catch(perMail).then(function () { clearTimeout(uhr); laeuft = false; if (knopf) knopf.removeAttribute('aria-busy'); });
     });
   });
 

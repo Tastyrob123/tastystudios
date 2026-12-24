@@ -6,7 +6,7 @@
 (function () {
   if (window.top !== window.self || document.querySelector('.fc-knopf')) return;
   var MAIL = 'robert@tasty-studios.de';
-  var IMG = '/assets/img/';
+  var IMG = ((document.currentScript && document.currentScript.src) || '').replace(/neu\/runde3\/chat\.js.*$/, '') + 'assets/img/';   /* vom Skript aus, die Seite liegt in einem Unterordner (24.12.2026) */
 
   /* ---- Antwortbuch: k = Schlüssel, f = Frage (auf Knöpfen), s = Suchwörter, a = Antwort («- » wird ein Punkt), w = weitere Fragen ---- */
   var BUCH = [
@@ -60,6 +60,8 @@
   if (document.documentElement.getAttribute('data-welt') === 'gastro') {
     var GASTRO = {
       leistung: { a: 'Was ein Restaurant sonst bei fünf oder sechs Firmen einkauft, bauen wir als eins:\n- Website: gestaltet und programmiert, mit Ihrer Reservierung verbunden.\n- Karten und Drucksachen: Speisekarten, Getränkekarten, Menüs für Feiern, druckfertig aus einer Quelle.\n- Gefunden werden: bei Google und bei ChatGPT.\n- Gastgeber im Chat: beantwortet Gästefragen zu Karte, Tischen und Anfahrt, sofort.\n- Betreuung: Updates, Server und Sicherheit, jeden Monat geprüft.\n- Social Media: Strategie und Vorlagen im Stil des Hauses, auf Wunsch begleitet.' },
+      werkzeuge: { a: BUCH[1].a.replace('vom Briefpapier bis zum Kofferetikett', 'von der Tischkarte bis zum Gutschein').replace('was zur Buchung führt', 'was zur Reservierung führt') },
+      ablauf: { a: BUCH[2].a.replace('Zugang zu Ihrer Buchung', 'Zugang zu Ihrer Reservierung') },
       ki: { f: 'Findet ChatGPT dann unser Restaurant?', a: 'Gäste fragen heute eine KI, bevor sie reservieren. ChatGPT, Gemini und Co. antworten mit dem, was sie über Ihr Restaurant lesen können. Steht die Karte nur als Foto oder in einer PDF, nehmen sie fremde Quellen.\n- Die Karte als Text: Gerichte, Preise, Zeiten und Lage stehen als echter Text auf jeder Seite, nicht nur im Foto.\n- Für Maschinen hinterlegt: zusätzlich in der Form, mit der Suchmaschinen und Assistenten arbeiten.\n- Vor dem Start geprüft: Wir fragen ChatGPT nach Ihrem Restaurant, bevor die Seite online geht.' },
       chat: { f: 'Was kann der Gastgeber im Chat?', a: 'Er antwortet Gästen rund um die Uhr aus Ihren eigenen Seiten: zu Karte, Tischen und Anfahrt, sofort. Was offen bleibt, liegt als Entwurf beim Team. So kommen weniger Anrufe im Service an, und der Chat antwortet auch nach Küchenschluss.' },
       eigentum: { a: 'Nach der Übergabe gehört das System Ihrem Team. Karte, Preise, Zeiten und Ruhetage ändern Sie an einer Stelle, ohne Agentur.' },
@@ -181,6 +183,7 @@
     BUCH.forEach(function (t) {
       var p = norm(t.f) === n ? 100 : 0;
       t.s.forEach(function (s) { if (n.indexOf(s) > -1) p += s.trim().length > 4 ? 2 : 1; });
+      if (p < 100 && ((t.k === 'preis' && / (was|wie viel|wieviel) kostet | wie teuer | how much /.test(n)) || (t.k === 'kontakt' && / termin | appointment /.test(n)))) p += 3;   /* klare Frage nach Preis oder Termin geht vor (24.12.2026) */
       if (p > punkte) { punkte = p; best = t; }
     });
     return best;
@@ -200,5 +203,5 @@
   function hoehe() { feld.style.height = 'auto'; feld.style.height = Math.min(feld.scrollHeight, 132) + 'px'; }
   feld.addEventListener('input', hoehe);
   feld.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit')); } });
-  form.addEventListener('submit', function (e) { e.preventDefault(); var t = feld.value; feld.value = ''; hoehe(); frage(t); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); if (beschaeftigt) return; var t = feld.value; feld.value = ''; hoehe(); frage(t); });
 })();

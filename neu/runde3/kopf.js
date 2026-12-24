@@ -42,7 +42,7 @@
       try { localStorage.setItem('tasty-sprache', l); } catch (e) {}
       if (melden) dispatchEvent(new CustomEvent('tasty-sprache', { detail: l }));
     };
-    var gemerkt = null; try { gemerkt = localStorage.getItem('tasty-sprache'); } catch (e) {}
+    var gemerkt = null; try { gemerkt = localStorage.getItem('tasty-sprache'); } catch (e) { gemerkt = window.TastySprache && TastySprache.lang; }
     if (gemerkt && sp.querySelector('button[lang="' + gemerkt + '"]')) setze(gemerkt, false);
     sp.addEventListener('click', function (e) { var b = e.target.closest('button[lang]'); if (b) setze(b.getAttribute('lang'), true); });
   }
@@ -65,6 +65,7 @@
   }
   if (!d.getAttribute('data-welt')) {
     var m = null; try { m = localStorage.getItem('tasty-welt'); } catch (e) {}
+    var q = /[?&]welt=(hotel|gastro)\b/.exec(location.search); if (q) m = q[1];   /* Speicher gesperrt: die Wahl steht in der Adresse */
     d.setAttribute('data-welt', m === 'gastro' ? 'gastro' : 'hotel');
   }
   if (!wa) return;
@@ -74,7 +75,7 @@
     var z = x === 'gastro' ? g : h; if (z === '01.html') z = '';   /* Startseite Hotel liegt an der Wurzel, 01.html gibt es nicht (22.11.2026) */
     a.setAttribute('href', './' + z + location.hash);
     if (x === w) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    a.addEventListener('click', function () { try { localStorage.setItem('tasty-welt', x); } catch (e) {} });
+    a.addEventListener('click', function () { try { localStorage.setItem('tasty-welt', x); } catch (e) { if (g === h) a.setAttribute('href', './' + z + '?welt=' + x); } });
   })(as[i]);
 })();
 
@@ -97,6 +98,15 @@
   /* die Hotel-Beigaben liegen unter beigaben/<ordner>/index.html (Werkbank-Seiten), ihr Gegenstück ist beigabe-*-r.html */
   var BEIGABEN = {'markenbuch': 'beigabe-markenbuch-r', 'gaestemappe': 'beigabe-tischkarte-r', 'mails': 'beigabe-mails-r', 'drucksachen': 'beigabe-drucksachen-r',
     'unterlagen': 'beigabe-unterlagen-r', 'feed': 'beigabe-feed-r', 'materialordner': 'beigabe-materialordner-r', 'aufkleber': 'beigabe-gutscheine-r'};
+  /* «Tasty Studios» und jede Verbindung zur Startseite bleiben in der Restaurant-Fassung (24.12.2026) */
+  document.querySelectorAll('a[href="./"],a[href^="./#"],a[href="index.html"],a[href^="index.html#"]').forEach(function (a) {
+    if (!a.classList.contains('wahl__k')) a.setAttribute('href', a.getAttribute('href').replace(/^(\.\/|index\.html)/, 'restaurant.html'));
+  });
+  /* Speicher gesperrt: Team, Kontakt und Impressum erfahren die Wahl aus der Adresse */
+  var zu = false; try { zu = localStorage.getItem('tasty-welt') !== 'gastro'; } catch (e) { zu = true; }
+  if (zu) document.querySelectorAll('a[href]').forEach(function (a) {
+    if (!a.classList.contains('wahl__k')) a.setAttribute('href', a.getAttribute('href').replace(/^((?:\.\/)?(?:team|contact|legal)\.html)(#.*)?$/, '$1?welt=gastro$2'));
+  });
   var ls = document.querySelectorAll('a[href]');
   for (var j = 0; j < ls.length; j++) {
     var h = ls[j].getAttribute('href'), m = h.match(/^((?:\.\.\/)*)([a-z-]+)\.html(#.*)?$/), b = h.match(/^((?:\.\.\/)*)beigaben\/([a-z]+)\/index\.html(#.*)?$/);
@@ -104,3 +114,8 @@
     else if (b && BEIGABEN[b[2]]) ls[j].setAttribute('href', b[1] + BEIGABEN[b[2]] + '.html' + (b[3] || ''));
   }
 })();
+
+/* Zurück-Taste: die Seite kommt aus dem Speicher des Browsers, die gemerkte Fassung wieder auf diese Seite stellen (24.12.2026) */
+addEventListener('pageshow', function (e) {
+  if (e.persisted) try { localStorage.setItem('tasty-welt', document.documentElement.getAttribute('data-welt')); } catch (x) {}
+});
