@@ -17,99 +17,10 @@
 <link rel="stylesheet" href="assets/css/auswahl.css?v=406">
 <link rel="stylesheet" href="assets/css/seitenbau.css?v=406">
 <link rel="stylesheet" href="assets/css/bewerbung.css?v=406">
-<script>/* Sprache automatisch: wer zum ersten Mal kommt und Englisch oder Französisch eingestellt hat, landet gleich dort (dienste.js merkt sich jede Wahl am Schalter) */try{var d=document.documentElement,l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);if(d.lang.slice(0,2)==='de'&&!navigator.webdriver&&!localStorage.getItem('ce-sp')&&!/[?&]sp=de/.test(location.search)&&(l==='en'||l==='fr')){localStorage.setItem('ce-sp',l);location.replace(l+'/'+(location.pathname.split('/').pop()||'index.html')+location.search+location.hash)}}catch(e){}</script>
+<script>try{var d=document.documentElement,l=(navigator.languages&&navigator.languages[0]||navigator.language||"").toLowerCase().slice(0,2);if(d.lang.slice(0,2)==="de"&&!navigator.webdriver&&!localStorage.getItem("ce-sp")&&!/[?&]sp=de/.test(location.search)&&(l==="en"||l==="fr")){localStorage.setItem("ce-sp",l);location.replace(l+"/"+(location.pathname.split("/").pop()||"index.html")+location.search+location.hash)}}catch(e){}</script>
 <noscript><style>.bruch>img{display:block!important}</style></noscript>
 
-<style id="vz-probe">
-/* 3D-Kachel (aus varianten_zimmer.py, Fassungen 1 und 13) */
-.vk{position:relative;display:block;margin:0;padding:0;min-width:0;width:100%;aspect-ratio:var(--a,3/2);border-radius:var(--vr,22px);background:var(--creme);cursor:zoom-in;
-  box-shadow:0 0 0 1px rgba(138,117,69,.3),0 34px 40px -28px rgba(40,30,10,.62)}
-.vk .vk__k{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;transform:translateZ(0)}
-.vk .vk__k::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.18);pointer-events:none}
-.vk img{display:block;width:100%;height:100%;object-fit:cover}
-.vk:focus-visible{outline:2px solid var(--taupe);outline-offset:4px}
-/* Textseite edler (Robert 23:04): Untertitel an feiner Goldlinie, ruhiger Lauftext, Ausstattung in der Titelschrift zwischen doppelten Goldlinien,
-   ein Knopf und zwei feine Verweise statt drei Knöpfen in zwei Reihen */
-.vz-t{max-width:540px}
-.vz .vz-kap{margin:16px 0 0;gap:14px}
-.vz .vz-kap i{width:clamp(34px,3.4vw,56px);background:linear-gradient(90deg,#b89a5a,rgba(184,154,90,.35));opacity:1}
-/* Robert 23:43: Überschrift mit Untertitel mittig im Textblock (Goldlinie beidseits), alles entzerrt: mehr Luft unter dem Kopf, vor der Ausstattung und vor dem Knopf */
-.vz-kopf{text-align:center}
-.vz-kopf .kapitel{justify-content:center}
-.vz .vz-kap i:last-child{background:linear-gradient(270deg,#b89a5a,rgba(184,154,90,.35))}
-.vz .vz-lauf{margin-top:clamp(32px,3.4vw,48px);color:rgba(12,21,38,.74);line-height:1.78;max-width:46ch}
-.vz .vz-aus{margin:clamp(30px,3.2vw,44px) 0 0;padding:clamp(18px,1.8vw,26px) 0;border-top:3px double rgba(138,117,69,.5);border-bottom:3px double rgba(138,117,69,.5);
-  font-family:var(--serif);font-weight:400;font-size:clamp(1.06rem,1.22vw,1.22rem);line-height:1.6;color:var(--tinte)}
-.vz .vz-kn{display:flex;flex-wrap:wrap;align-items:center;gap:26px clamp(20px,2vw,30px);margin-top:clamp(40px,4.2vw,58px)}
-.vz-wege{display:inline-flex;align-items:center;gap:clamp(20px,2vw,28px);white-space:nowrap}
-.vz-link{display:inline-flex;align-items:center;gap:9px;padding:0 0 5px;border:0;border-bottom:1px solid rgba(138,117,69,.55);background:none;cursor:pointer;
-  font:500 12.5px/1.2 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--tinte);text-decoration:none;transition:color .35s var(--e2),border-color .35s var(--e2)}
-.vz-link i{display:grid;place-items:center;width:14px;height:14px}
-.vz-link svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .45s var(--e1)}
-.vz-link:hover{color:var(--taupe);border-color:var(--taupe)}.vz-link:hover svg{transform:translate(2px,-2px)}
-.vz-mitte{text-align:center;max-width:780px;margin:0 auto}
-.vz-mitte .kapitel{justify-content:center}
-.vz-mitte .lauf{margin-left:auto;margin-right:auto}
-.vz-mitte .vz-kn{justify-content:center}
-/* Hereinschweben nach der Uhr (Robert 23:04: «luxuriöser reingeschwebt, von unten, nicht erst mit dem Scroll arbeiten, direkt rangeknüpft»):
-   jede Kachel kommt einmal, sobald sie ins Bild rückt, lang und weich auslaufend von unten; das Foto darin kommt aus leichter Vergrösserung zur Ruhe
-   und steht danach fest im Rahmen. Spalten kurz nacheinander. Nur transform, immer deckend. */
-@keyframes vkHoch{from{translate:0 clamp(90px,10vw,160px);scale:.94}}
-@keyframes vkZoom{from{transform:scale(1.12)}}
-html.vz-an .vk:not(.vk--da){translate:0 clamp(90px,10vw,160px);scale:.94}
-html.vz-an .vk:not(.vk--da) img{transform:scale(1.12)}
-.vk--da{animation:vkHoch 2.4s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--c,0)*150ms)}
-.vk--da img{animation:vkZoom 3s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--c,0)*150ms)}
-/* Robert 23:20: «direkt reinschweben, wenn man scrollt, nicht erst so warten»: wo der Browser es kann, hängt der Weg nach oben am Scrollen
-   (Zeitachse der Kachel selbst, vom ersten Pixel unten im Fenster bis gut ein Drittel im Bild), weich auslaufend über Zwischenschritte; sonst die Fassung nach der Uhr oben */
-@keyframes vkZug{0%{translate:0 clamp(90px,10vw,160px);scale:.94}35%{translate:0 clamp(40px,4.4vw,70px);scale:.965}65%{translate:0 clamp(12px,1.3vw,20px);scale:.988}100%{translate:0 0;scale:1}}
-@keyframes vkZugBild{0%{transform:scale(1.12)}40%{transform:scale(1.05)}70%{transform:scale(1.015)}100%{transform:none}}
-html.vz-zug .vk{view-timeline-name:--vk;animation:vkZug linear both;animation-timeline:--vk;animation-range:entry 0% cover 45%}
-html.vz-zug .vk img{animation:vkZugBild linear both;animation-timeline:--vk;animation-range:entry 0% cover 45%}
-@media (prefers-reduced-motion:reduce){html.vz-zug .vk,html.vz-zug .vk img,html.vz-an .vk,html.vz-an .vk img,.vk--da,.vk--da img{translate:none;scale:none;transform:none;animation:none}}
-.vz-zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,4.4vw,80px);align-items:center}
-/* Text als geschlossener Block mittig zur Bildhöhe (23:20 über die ganze Höhe verteilt, Robert 23:23: «richtiger Mist … nicht auseinandergezogen auf Krampf») */
-.vz-zwei .vz-kn{justify-content:center}   /* Knopf und Verweise mittig im Textblock (Robert 23:35) */
-.vz-zwei--um{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.vz-zwei--um>.vz13,.vz-zwei--um>.vz7-paar{order:-1}
-.vk--pano{--vr:30px}
-/* Ziegelverband gross: Bildfläche 7 zu 4, Reihen 200 bis 340 px hoch */
-.vz-ziegel{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.vz-ziegel.vz-zwei--um{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
-.vz-ziegel.vz-zwei--um>.vz-zg{order:-1}
-.vz-zg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(200px,20vw,340px);gap:clamp(14px,1.6vw,24px)}
-.vz-zg>.vk{aspect-ratio:auto;height:100%;--vr:24px}
-.vz-zg>.vk:nth-child(1),.vz-zg>.vk:nth-child(4){grid-column:span 3}.vz-zg>.vk:nth-child(2),.vz-zg>.vk:nth-child(3){grid-column:span 2}
-.vz7-unten{margin-top:clamp(40px,4.6vw,72px)}
-.vz7-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-/* Robert 23:50: die zwei Bilder grösser, oben und unten bündig mit dem Textblock daneben */
-.vz7-unten{align-items:stretch}
-.vz7-unten>.vz-t{align-self:center}
-.vz7-paar{grid-template-rows:minmax(0,1fr)}
-.vz7-paar>.vk{aspect-ratio:auto;height:100%}
-/* Robert 23:55 («sieht scheisse aus», zwei gestreckte Hochformate): drei Bilder, links ein hohes, rechts zwei übereinander, zusammen so hoch wie der Text */
-.vz7-drei{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
-.vz7-drei>.vk:first-child{grid-row:1/3;--vr:26px}
-.vz7-drei>.vk:not(:first-child){--vr:18px}
-/* drei grosse Bilder nebeneinander */
-.vz1-reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,1.8vw,28px);align-items:center;margin:clamp(36px,4vw,64px) 0 clamp(10px,1vw,16px)}
-.vz1-reihe>.vk:nth-child(2){--vr:28px}
-/* vier Bilder versetzt */
-.vz13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}
-.vz13>div{display:grid;gap:clamp(14px,1.6vw,24px)}
-.vz13>div:nth-child(2){margin-top:clamp(60px,7vw,120px)}
-@media (max-width:860px){
-  .vz-zwei,.vz-zwei--um{grid-template-columns:minmax(0,1fr)}
-  .vz-zwei--um>.vz13,.vz-zwei--um>.vz7-paar{order:0}
-  .vk--pano{--a:3/2;--vr:22px}
-  .vz-ziegel,.vz-ziegel.vz-zwei--um{grid-template-columns:minmax(0,1fr)}.vz-ziegel.vz-zwei--um>.vz-zg{order:0}
-  .vz-zg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.vz-zg>.vk:nth-child(n){grid-column:auto;aspect-ratio:1/1;height:auto}
-  .vz7-paar>.vk{aspect-ratio:4/5;height:auto}
-  .vz7-drei{grid-template-rows:auto}.vz7-drei>.vk:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:3/2}.vz7-drei>.vk:not(:first-child){aspect-ratio:1/1}
-  .vz1-reihe{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vz1-reihe>.vk:nth-child(2){grid-column:1/-1;order:-1;--a:3/2}
-  .vz13>div:nth-child(2){margin-top:40px}
-}
-</style>
+<style id="vz-probe">.vk{position:relative;display:block;margin:0;padding:0;min-width:0;width:100%;aspect-ratio:var(--a,3/2);border-radius:var(--vr,22px);background:var(--creme);cursor:zoom-in;box-shadow:0 0 0 1px rgba(138,117,69,.3),0 34px 40px -28px rgba(40,30,10,.62)}.vk .vk__k{position:absolute;inset:0;display:block;border-radius:inherit;overflow:hidden;transform:translateZ(0)}.vk .vk__k::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(0,0,0,.18);pointer-events:none}.vk img{display:block;width:100%;height:100%;object-fit:cover}.vk:focus-visible{outline:2px solid var(--taupe);outline-offset:4px}.vz-t{max-width:540px}.vz .vz-kap{margin:16px 0 0;gap:14px}.vz .vz-kap i{width:clamp(34px,3.4vw,56px);background:linear-gradient(90deg,#b89a5a,rgba(184,154,90,.35));opacity:1}.vz-kopf{text-align:center}.vz-kopf .kapitel{justify-content:center}.vz .vz-kap i:last-child{background:linear-gradient(270deg,#b89a5a,rgba(184,154,90,.35))}.vz .vz-lauf{margin-top:clamp(32px,3.4vw,48px);color:rgba(12,21,38,.74);line-height:1.78;max-width:46ch}.vz .vz-aus{margin:clamp(30px,3.2vw,44px) 0 0;padding:clamp(18px,1.8vw,26px) 0;border-top:3px double rgba(138,117,69,.5);border-bottom:3px double rgba(138,117,69,.5);font-family:var(--serif);font-weight:400;font-size:clamp(1.06rem,1.22vw,1.22rem);line-height:1.6;color:var(--tinte)}.vz .vz-kn{display:flex;flex-wrap:wrap;align-items:center;gap:26px clamp(20px,2vw,30px);margin-top:clamp(40px,4.2vw,58px)}.vz-wege{display:inline-flex;align-items:center;gap:clamp(20px,2vw,28px);white-space:nowrap}.vz-link{display:inline-flex;align-items:center;gap:9px;padding:0 0 5px;border:0;border-bottom:1px solid rgba(138,117,69,.55);background:none;cursor:pointer;font:500 12.5px/1.2 var(--sans);letter-spacing:.17em;text-transform:uppercase;color:var(--tinte);text-decoration:none;transition:color .35s var(--e2),border-color .35s var(--e2)}.vz-link i{display:grid;place-items:center;width:14px;height:14px}.vz-link svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .45s var(--e1)}.vz-link:hover{color:var(--taupe);border-color:var(--taupe)}.vz-link:hover svg{transform:translate(2px,-2px)}.vz-mitte{text-align:center;max-width:780px;margin:0 auto}.vz-mitte .kapitel{justify-content:center}.vz-mitte .lauf{margin-left:auto;margin-right:auto}.vz-mitte .vz-kn{justify-content:center}@keyframes vkHoch{from{translate:0 clamp(90px,10vw,160px);scale:.94}}@keyframes vkZoom{from{transform:scale(1.12)}}html.vz-an .vk:not(.vk--da){translate:0 clamp(90px,10vw,160px);scale:.94}html.vz-an .vk:not(.vk--da) img{transform:scale(1.12)}.vk--da{animation:vkHoch 2.4s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--c,0)*150ms)}.vk--da img{animation:vkZoom 3s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--c,0)*150ms)}@keyframes vkZug{0%{translate:0 clamp(90px,10vw,160px);scale:.94}35%{translate:0 clamp(40px,4.4vw,70px);scale:.965}65%{translate:0 clamp(12px,1.3vw,20px);scale:.988}100%{translate:0 0;scale:1}}@keyframes vkZugBild{0%{transform:scale(1.12)}40%{transform:scale(1.05)}70%{transform:scale(1.015)}100%{transform:none}}html.vz-zug .vk{view-timeline-name:--vk;animation:vkZug linear both;animation-timeline:--vk;animation-range:entry 0% cover 45%}html.vz-zug .vk img{animation:vkZugBild linear both;animation-timeline:--vk;animation-range:entry 0% cover 45%}@media (prefers-reduced-motion:reduce){html.vz-zug .vk,html.vz-zug .vk img,html.vz-an .vk,html.vz-an .vk img,.vk--da,.vk--da img{translate:none;scale:none;transform:none;animation:none}}.vz-zwei{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,4.4vw,80px);align-items:center}.vz-zwei .vz-kn{justify-content:center}.vz-zwei--um{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.vz-zwei--um>.vz13,.vz-zwei--um>.vz7-paar{order:-1}.vk--pano{--vr:30px}.vz-ziegel{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.vz-ziegel.vz-zwei--um{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.vz-ziegel.vz-zwei--um>.vz-zg{order:-1}.vz-zg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(200px,20vw,340px);gap:clamp(14px,1.6vw,24px)}.vz-zg>.vk{aspect-ratio:auto;height:100%;--vr:24px}.vz-zg>.vk:nth-child(1),.vz-zg>.vk:nth-child(4){grid-column:span 3}.vz-zg>.vk:nth-child(2),.vz-zg>.vk:nth-child(3){grid-column:span 2}.vz7-unten{margin-top:clamp(40px,4.6vw,72px)}.vz7-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}.vz7-unten{align-items:stretch}.vz7-unten>.vz-t{align-self:center}.vz7-paar{grid-template-rows:minmax(0,1fr)}.vz7-paar>.vk{aspect-ratio:auto;height:100%}.vz7-drei{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}.vz7-drei>.vk:first-child{grid-row:1/3;--vr:26px}.vz7-drei>.vk:not(:first-child){--vr:18px}.vz1-reihe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,1.8vw,28px);align-items:center;margin:clamp(36px,4vw,64px) 0 clamp(10px,1vw,16px)}.vz1-reihe>.vk:nth-child(2){--vr:28px}.vz13{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-items:start}.vz13>div{display:grid;gap:clamp(14px,1.6vw,24px)}.vz13>div:nth-child(2){margin-top:clamp(60px,7vw,120px)}@media (max-width:860px){.vz-zwei,.vz-zwei--um{grid-template-columns:minmax(0,1fr)}.vz-zwei--um>.vz13,.vz-zwei--um>.vz7-paar{order:0}.vk--pano{--a:3/2;--vr:22px}.vz-ziegel,.vz-ziegel.vz-zwei--um{grid-template-columns:minmax(0,1fr)}.vz-ziegel.vz-zwei--um>.vz-zg{order:0}.vz-zg{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.vz-zg>.vk:nth-child(n){grid-column:auto;aspect-ratio:1/1;height:auto}.vz7-paar>.vk{aspect-ratio:4/5;height:auto}.vz7-drei{grid-template-rows:auto}.vz7-drei>.vk:first-child{grid-row:auto;grid-column:1/-1;aspect-ratio:3/2}.vz7-drei>.vk:not(:first-child){aspect-ratio:1/1}.vz1-reihe{grid-template-columns:repeat(2,minmax(0,1fr))}.vz1-reihe>.vk:nth-child(2){grid-column:1/-1;order:-1;--a:3/2}.vz13>div:nth-child(2){margin-top:40px}}</style>
 <script src="../../besuch.js?v=3c4c57a56e" defer></script><script src="../../verweil.js?v=5881fd455d" defer></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ce"><path  d="M170.5,0.6c5.6,0,11.1,0,16.7,0c2.1,0,4.2,0.2,6.2,0.9c3.3,1.1,3.9,3.4,1.6,6c-1.8,2-4.1,3.5-6.4,5
@@ -321,9 +232,9 @@ html.vz-zug .vk img{animation:vkZugBild linear both;animation-timeline:--vk;anim
       <div class="fuss__breit">
       <a class="fuss__gg fuss__gg--breit" href="kontakt.html" data-r="rein" style="--i:0"><img src="assets/img/haus-tag-s.webp" srcset="assets/img/haus-tag-s.webp 900w, assets/img/haus-tag-l.webp 1821w" sizes="(max-width:1300px) 96vw, 1240px" width="1821" height="864" alt="Das Carlton-Europe in Interlaken" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAABQBACdASogAA8APrVMn0onJCKhsAgA4BaJZgCdL46B0QrBUPXtK+fN6Zd0AP6MPNSSe5QXrkMW1oXdngZq6nVn8XQERBfrdc61eKwjn75kEPOdcgVsjv8ALVkcoRDTxkWnoX8UQY7l8xn0D0EAAA==)"><span class="kerbe"><small>Interlaken</small>Carlton-Europe</span></a>
       <div class="fuss__drei">
-      <a class="fuss__ko" href="https://doldenhorn.tastystudios.ch/" target="_blank" rel="noopener" data-r="rein" style="--i:1"><span class="fuss__ko-b"><img src="assets/img/doldenhorn-s.webp" srcset="assets/img/doldenhorn-s.webp 900w, assets/img/doldenhorn-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1499" alt="Waldhotel Doldenhorn in Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBQCdASogABgAPrVKn0onJCKhsAgA4BaJYgCdM1mEACVFYr3FtVgmdVHR5qoQxpd8P2J2LOdEAP7cZwYcP7sQuIkzi+iJ68b2jLYGh6O+63GMCy78BgcMIoojzs14BfKwGVJ+H0LJBxvVTZQpW2huuMXFOihGlcc+/CnxxQLP/KPCXPxoqoZOoJnGuqZC+oAFgA/AAAA=)"></span><span class="fuss__ko-t"><span><b>Waldhotel Doldenhorn</b><small>Kandersteg</small><em>Vier Sterne Superior · Familie Maeder</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
-      <a class="fuss__ko" href="https://ruedihus.tastystudios.ch/" target="_blank" rel="noopener" data-r="rein" style="--i:2"><span class="fuss__ko-b"><img src="assets/img/ruedihus-s.webp" srcset="assets/img/ruedihus-s.webp 900w, assets/img/ruedihus-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1332" alt="Landgasthof Ruedihus in Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBQCdASogABUAPqVAmkmmI6KhN/qoAMAUiUAXyQPB/6XxOtoplGSzWT9iBLL3RDNSuAAA/r92Q2HVYrX5JbSVjMWAiUpjn6LOiHwvgBFmp4hLMX8FnDpOTyr/t1xjOirQZ1ee5XEJ5qjdfG4jBp6uSuKoNlCRkzmIVVlIKs+zN9Raed0g3rbAAAA=)"></span><span class="fuss__ko-t"><span><b>Landgasthof Ruedihus</b><small>Kandersteg</small><em>250 Jahre altes Haus · Schweizer Küche</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
-      <a class="fuss__ko" href="https://gasterntal.tastystudios.ch/" target="_blank" rel="noopener" data-r="rein" style="--i:3"><span class="fuss__ko-b"><img src="assets/img/gasterntal-s.webp" srcset="assets/img/gasterntal-s.webp 900w, assets/img/gasterntal-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1500" alt="Berghotel Gasterntal in Selden bei Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBQCdASogABgAPrVQn0unJKKhqA1Q4BaJaADFB1IkAGZwwlwOStQE5Mh8NMJtTunW/Zdp4AD+2Oc2LI3yRAdF1olvgKnTD0O/f2/tcKOBIJ+lTtFaa2U7X9l12Ks6hzSm4D5SIwqmPQ9bJK+gDb363fBqFGHxPslwpOw/G5/eIt3Lo4B4Qw6XmGcTZAAA)"></span><span class="fuss__ko-t"><span><b>Berghotel Gasterntal</b><small>Selden, Kandersteg</small><em>Einfache Zimmer · Naturnahe Küche</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
+      <a class="fuss__ko" data-r="rein" style="--i:1"><span class="fuss__ko-b"><img src="assets/img/doldenhorn-s.webp" srcset="assets/img/doldenhorn-s.webp 900w, assets/img/doldenhorn-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1499" alt="Waldhotel Doldenhorn in Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAADQBQCdASogABgAPrVKn0onJCKhsAgA4BaJYgCdM1mEACVFYr3FtVgmdVHR5qoQxpd8P2J2LOdEAP7cZwYcP7sQuIkzi+iJ68b2jLYGh6O+63GMCy78BgcMIoojzs14BfKwGVJ+H0LJBxvVTZQpW2huuMXFOihGlcc+/CnxxQLP/KPCXPxoqoZOoJnGuqZC+oAFgA/AAAA=)"></span><span class="fuss__ko-t"><span><b>Waldhotel Doldenhorn</b><small>Kandersteg</small><em>Vier Sterne Superior · Familie Maeder</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
+      <a class="fuss__ko" data-r="rein" style="--i:2"><span class="fuss__ko-b"><img src="assets/img/ruedihus-s.webp" srcset="assets/img/ruedihus-s.webp 900w, assets/img/ruedihus-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1332" alt="Landgasthof Ruedihus in Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBQCdASogABUAPqVAmkmmI6KhN/qoAMAUiUAXyQPB/6XxOtoplGSzWT9iBLL3RDNSuAAA/r92Q2HVYrX5JbSVjMWAiUpjn6LOiHwvgBFmp4hLMX8FnDpOTyr/t1xjOirQZ1ee5XEJ5qjdfG4jBp6uSuKoNlCRkzmIVVlIKs+zN9Raed0g3rbAAAA=)"></span><span class="fuss__ko-t"><span><b>Landgasthof Ruedihus</b><small>Kandersteg</small><em>250 Jahre altes Haus · Schweizer Küche</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
+      <a class="fuss__ko" data-r="rein" style="--i:3"><span class="fuss__ko-b"><img src="assets/img/gasterntal-s.webp" srcset="assets/img/gasterntal-s.webp 900w, assets/img/gasterntal-l.webp 2000w" sizes="(max-width:700px) 92vw, (max-width:1100px) 46vw, 400px" width="2000" height="1500" alt="Berghotel Gasterntal in Selden bei Kandersteg" loading="lazy" decoding="async" style="background:50%/cover url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBQCdASogABgAPrVQn0unJKKhqA1Q4BaJaADFB1IkAGZwwlwOStQE5Mh8NMJtTunW/Zdp4AD+2Oc2LI3yRAdF1olvgKnTD0O/f2/tcKOBIJ+lTtFaa2U7X9l12Ks6hzSm4D5SIwqmPQ9bJK+gDb363fBqFGHxPslwpOw/G5/eIt3Lo4B4Qw6XmGcTZAAA)"></span><span class="fuss__ko-t"><span><b>Berghotel Gasterntal</b><small>Selden, Kandersteg</small><em>Einfache Zimmer · Naturnahe Küche</em></span><i class="fv__k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></i></span></a>
       </div>
       </div>
     </div>
@@ -366,9 +277,6 @@ html.vz-zug .vk img{animation:vkZugBild linear both;animation-timeline:--vk;anim
 <script src="assets/js/seitenbau.js?v=406" defer></script>
 <script src="assets/js/bewerbung.js?v=406" defer></script>
 <script src="assets/js/sauna.js?v=406" defer></script>
-<script id="vz-probe-js">(function(){var r=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()')&&CSS.supports('view-timeline-name: --vk')){r.classList.add('vz-zug');return;}
-if(!('IntersectionObserver' in window))return;r.classList.add('vz-an');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vk--da');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.vk').forEach(function(k){io.observe(k);});})();</script>
+<script id="vz-probe-js">(function(){var r=document.documentElement;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;if(window.CSS&&CSS.supports&&CSS.supports("animation-timeline: view()")&&CSS.supports("view-timeline-name: --vk")){r.classList.add("vz-zug");return}if(!("IntersectionObserver"in window))return;r.classList.add("vz-an");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vk--da");io.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});document.querySelectorAll(".vk").forEach(function(k){io.observe(k)})})();</script>
 </body>
 </html>

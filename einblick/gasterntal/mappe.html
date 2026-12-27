@@ -20,74 +20,8 @@
 <link rel="preload" as="image" href="assets/img/mappe/k-tal-luft.webp?v=98">
 <link rel="stylesheet" href="assets/css/main.css?v=98">
 <link rel="stylesheet" href="assets/css/gast.css?v=98">
-<style>
-.mappe{min-height:100svh;background:#1d2224;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
-.mappe__kopf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d6bb96;padding:8px 0 16px;text-align:center}
-.mappe__zug{width:min(66vw,250px);height:auto;color:#f6f8f8}
-.mappe__kopf span{display:block;font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d6bb96}
-.mappe__fuss{text-align:center;font-size:12px;color:#e9ecec;opacity:.7;padding:16px 0 0}
-.mappe__fuss a{text-decoration:underline}
-/* Die Mappe füllt genau den Bildschirm: Kopf, Gespräch (rollt), Eingabe unten */
-html,body.mappe{height:100%}
-body.mappe{display:flex;flex-direction:column;height:100svh;overflow:hidden}
-.mappe main{flex:1;min-height:0;display:flex;flex-direction:column}
-.mappe .gast--seite{flex:1;min-height:0!important;height:auto;width:100%;display:flex;flex-direction:column}
-.mappe .gast--seite .gast__lauf{min-height:0!important;flex:1}
-.mappe__kopf,.mappe__fuss{flex:none}
-/* Karte nur so hoch wie das Gespräch (Vorlage Carlton, Robert 23:08 «sieht noch nicht schön aus»): Eingabe direkt unter den Kacheln, keine leere Fläche; ist das Gespräch länger, rollt nur das Gespräch */
-.mappe main{flex:0 1 auto}
-.mappe .gast--seite{flex:0 1 auto;max-height:100%}
-.mappe .gast--seite .gast__lauf{flex:0 1 auto}
-.im-rahmen body.mappe{padding-top:50px}
-/* Schöner (Robert 18.10.2026 20:33/20:36, alle Häuser: «das sieht nicht schön aus»): Haus im Bild, Vorschläge als Kacheln mit Foto in zwei Spalten,
-   am Laptop links das Haus, rechts das Gespräch, keine leere Fläche. Kleid des Gasterntal: Talwand, Papier, Holz, das Rot der Läden sparsam. */
-.mappe__bild{flex:none;position:relative;margin:0 0 14px;height:clamp(96px,16svh,150px);border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -22px #000}
-/* Vorschau, solange das Foto lädt (Robert 18.10.2026 22:12 «lädt ultra lang»): ein winziges Bild als weicher Grund, nie eine leere graue Fläche */
-.mappe__bild{background:#2c3136 url(assets/img/mappe/haus-quer-vorschau.webp) 50% 58%/cover no-repeat}
-.mappe__bild picture{display:contents}
-.mappe__bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-.mappe__bild figcaption{position:absolute;left:14px;bottom:10px;font-family:'DM Mono',ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#f6f8f8;text-shadow:0 1px 10px rgba(0,0,0,.8)}
-.mappe__bild figcaption .mappe__zug{display:none}
-.mappe__bild figcaption span{display:none}   /* am Handy steht die Zeile schon unter dem Schriftzug */
-@media (max-width:999px){
-  body.mappe .gast__vk-b{aspect-ratio:5/2}
-  /* Handy: Schriftzug und Zeile stehen auf dem Hausbild, damit Begrüssung und alle sechs Kacheln ohne Rollen zu sehen sind (Vorlage Carlton) */
-  .mappe__kopf{display:none}
-  .mappe__bild{height:clamp(104px,15svh,132px)}
-  .mappe__bild figcaption{left:14px;right:14px;bottom:10px;display:flex;flex-direction:column;gap:4px}
-  .mappe__bild figcaption .mappe__zug{display:block;width:min(56vw,210px);color:#f6f8f8;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7))}
-  .mappe__bild figcaption span{display:block}
-  body.mappe .gast__vor--kacheln{gap:8px}
-  body.mappe .gast__vor--kacheln button{flex-direction:row;align-items:center;gap:9px;padding:7px 9px 7px 7px;min-height:62px}
-  body.mappe .gast__vk-b{flex:none;width:44px;aspect-ratio:1;margin:0;border-radius:10px}
-  body.mappe .gast__vor--kacheln button>span:not(.gast__vk-b){padding:0;font-size:13.5px;line-height:1.22;min-width:0}
-  body.mappe .gast__vor--kacheln svg{display:none}   /* am Handy ist die ganze Kachel der Knopf, der Pfeil nahm dem Text den Platz */
-}
-@media (min-width:1000px) and (max-height:820px){html body.mappe .gast__vk-b{aspect-ratio:5/2}html body.mappe{padding-top:16px;padding-bottom:12px}}
-.mappe .gast__vor--kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px}
-.mappe .gast__vor--kacheln button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;border-radius:16px;overflow:hidden;
-  background:#f6f8f8;box-shadow:inset 0 0 0 1px rgba(26,31,33,.08),0 14px 24px -18px rgba(26,31,33,.55);text-align:left;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s}
-.mappe .gast__vor--kacheln button:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 0 0 1px rgba(214,187,150,.6),0 18px 30px -18px rgba(26,31,33,.6)}
-.mappe .gast__vk-b{display:block;aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}
-.mappe .gast__vk-b img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
-.mappe .gast__vor--kacheln button:hover .gast__vk-b img{transform:scale(1.04)}
-.mappe .gast__vor--kacheln button>span:not(.gast__vk-b){padding:0 34px 0 13px;font-family:'Barlow Semi Condensed','Barlow Semi',var(--titel,sans-serif);font-weight:600;font-size:15px;line-height:1.25;color:#1a1f21}
-.mappe .gast__vor--kacheln svg{position:absolute;right:12px;bottom:14px;width:15px;height:15px;stroke:#c5000f}
-@media (min-width:1000px){
-  body.mappe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,36px);padding:clamp(20px,2.6vw,36px)}
-  .mappe__kopf{display:none}
-  .mappe__bild{grid-column:1;grid-row:1 / span 2;height:auto;margin:0;border-radius:22px;background-image:url(assets/img/mappe/haus-vorschau.webp);background-position:50% 50%}
-  .mappe__bild img{object-position:50% 50%}
-  .mappe__bild figcaption{left:clamp(22px,2.4vw,34px);right:clamp(22px,2.4vw,34px);bottom:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:10px;font-size:11px}
-  .mappe__bild figcaption .mappe__zug{display:block;width:min(82%,340px);color:#f6f8f8;filter:drop-shadow(0 2px 14px rgba(0,0,0,.6))}
-  .mappe main{grid-column:2;grid-row:1;align-self:center;max-height:100%;min-height:0}
-  .mappe__fuss{grid-column:2;grid-row:2}
-  body.mappe .gast__vor.gast__vor--kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body.mappe .gast__vk-b{aspect-ratio:3/2}
-  .mappe__bild figcaption span{display:block}
-}
-</style>
-<script>if(window.self!==window.top)document.documentElement.classList.add('im-rahmen')</script>
+<style>.mappe{min-height:100svh;background:#1d2224;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}.mappe__kopf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d6bb96;padding:8px 0 16px;text-align:center}.mappe__zug{width:min(66vw,250px);height:auto;color:#f6f8f8}.mappe__kopf span{display:block;font-family:"DM Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#d6bb96}.mappe__fuss{text-align:center;font-size:12px;color:#e9ecec;opacity:.7;padding:16px 0 0}.mappe__fuss a{text-decoration:underline}html,body.mappe{height:100%}body.mappe{display:flex;flex-direction:column;height:100svh;overflow:hidden}.mappe main{flex:1;min-height:0;display:flex;flex-direction:column}.mappe .gast--seite{flex:1;min-height:0!important;height:auto;width:100%;display:flex;flex-direction:column}.mappe .gast--seite .gast__lauf{min-height:0!important;flex:1}.mappe__kopf,.mappe__fuss{flex:none}.mappe main{flex:0 1 auto}.mappe .gast--seite{flex:0 1 auto;max-height:100%}.mappe .gast--seite .gast__lauf{flex:0 1 auto}.im-rahmen body.mappe{padding-top:50px}.mappe__bild{flex:none;position:relative;margin:0 0 14px;height:clamp(96px,16svh,150px);border-radius:18px;overflow:hidden;box-shadow:0 18px 30px -22px #000}.mappe__bild{background:#2c3136 url(assets/img/mappe/haus-quer-vorschau.webp) 50% 58%/cover no-repeat}.mappe__bild picture{display:contents}.mappe__bild img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}.mappe__bild figcaption{position:absolute;left:14px;bottom:10px;font-family:"DM Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#f6f8f8;text-shadow:0 1px 10px rgba(0,0,0,.8)}.mappe__bild figcaption .mappe__zug{display:none}.mappe__bild figcaption span{display:none}@media (max-width:999px){body.mappe .gast__vk-b{aspect-ratio:5/2}.mappe__kopf{display:none}.mappe__bild{height:clamp(104px,15svh,132px)}.mappe__bild figcaption{left:14px;right:14px;bottom:10px;display:flex;flex-direction:column;gap:4px}.mappe__bild figcaption .mappe__zug{display:block;width:min(56vw,210px);color:#f6f8f8;filter:drop-shadow(0 2px 10px rgba(0,0,0,.7))}.mappe__bild figcaption span{display:block}body.mappe .gast__vor--kacheln{gap:8px}body.mappe .gast__vor--kacheln button{flex-direction:row;align-items:center;gap:9px;padding:7px 9px 7px 7px;min-height:62px}body.mappe .gast__vk-b{flex:none;width:44px;aspect-ratio:1;margin:0;border-radius:10px}body.mappe .gast__vor--kacheln button>span:not(.gast__vk-b){padding:0;font-size:13.5px;line-height:1.22;min-width:0}body.mappe .gast__vor--kacheln svg{display:none}}@media (min-width:1000px) and (max-height:820px){html body.mappe .gast__vk-b{aspect-ratio:5/2}html body.mappe{padding-top:16px;padding-bottom:12px}}.mappe .gast__vor--kacheln{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:2px}.mappe .gast__vor--kacheln button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 12px;border-radius:16px;overflow:hidden;background:#f6f8f8;box-shadow:inset 0 0 0 1px rgba(26,31,33,.08),0 14px 24px -18px rgba(26,31,33,.55);text-align:left;transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s}.mappe .gast__vor--kacheln button:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 0 0 1px rgba(214,187,150,.6),0 18px 30px -18px rgba(26,31,33,.6)}.mappe .gast__vk-b{display:block;aspect-ratio:16/9;overflow:hidden;margin-bottom:10px}.mappe .gast__vk-b img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}.mappe .gast__vor--kacheln button:hover .gast__vk-b img{transform:scale(1.04)}.mappe .gast__vor--kacheln button>span:not(.gast__vk-b){padding:0 34px 0 13px;font-family:"Barlow Semi Condensed","Barlow Semi",var(--titel,sans-serif);font-weight:600;font-size:15px;line-height:1.25;color:#1a1f21}.mappe .gast__vor--kacheln svg{position:absolute;right:12px;bottom:14px;width:15px;height:15px;stroke:#c5000f}@media (min-width:1000px){body.mappe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(20px,2.4vw,36px);padding:clamp(20px,2.6vw,36px)}.mappe__kopf{display:none}.mappe__bild{grid-column:1;grid-row:1 / span 2;height:auto;margin:0;border-radius:22px;background-image:url(assets/img/mappe/haus-vorschau.webp);background-position:50% 50%}.mappe__bild img{object-position:50% 50%}.mappe__bild figcaption{left:clamp(22px,2.4vw,34px);right:clamp(22px,2.4vw,34px);bottom:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:10px;font-size:11px}.mappe__bild figcaption .mappe__zug{display:block;width:min(82%,340px);color:#f6f8f8;filter:drop-shadow(0 2px 14px rgba(0,0,0,.6))}.mappe main{grid-column:2;grid-row:1;align-self:center;max-height:100%;min-height:0}.mappe__fuss{grid-column:2;grid-row:2}body.mappe .gast__vor.gast__vor--kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}body.mappe .gast__vk-b{aspect-ratio:3/2}.mappe__bild figcaption span{display:block}}</style>
+<script>if(window.self!==window.top)document.documentElement.classList.add("im-rahmen");</script>
 <link rel="stylesheet" href="werkbank/auftritte.css?v=d98cffe582">
 <script src="../../besuch.js?v=3c4c57a56e" defer></script><script src="../../verweil.js?v=5881fd455d" defer></script></head>
 <body class="mappe laube">

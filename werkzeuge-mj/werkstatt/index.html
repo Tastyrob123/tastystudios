@@ -6,49 +6,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Drucksachen &amp; Feed · Maloja</title>
-<!-- Bildschirmschriften des Hauses sofort holen (30.10.2026: der Start wartet auf sie; vorher kamen sie erst nach marke.json und Markenbuch) -->
+
 <link rel="preload" href="../_haus/fonts/TenorSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../_haus/fonts/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../_haus/marke/zeichen.svg">
-<script>/* Fehlermelder (Werkzeug-Master R03, vor allem anderen, Prüfung 16.10.2026): Skriptfehler nach localStorage «cu-imprimerie-fehler»
-   (letzte 20, die Prüfseite pruefung.html zeigt sie). Netz- und Ladefehler nie melden, höchstens 20 je Seite. Drucksachen &amp; Feed hat keinen Dienst
-   für Fehler: alles, was sie tut, bleibt im Browser des Hauses. */
-(function () { var n = 0, K = 'ih-druck-fehler';
-  function melde(t) { if (n >= 20) return; n++; t = String(t).slice(0, 300); window.__dsFehler = t;
-    try { var l = JSON.parse(localStorage.getItem(K) || '[]'); l.push({ z: new Date().toISOString(), t: t }); localStorage.setItem(K, JSON.stringify(l.slice(-20))); } catch (e) {} }
-  addEventListener('error', function (e) { if (e.target && e.target !== window) return; melde((e.message || 'Fehler') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + (e.lineno || 0)); }, true);
-  addEventListener('unhandledrejection', function (e) { var r = e.reason, t = String(r && r.message || r); if (/fetch|network|load failed|abort/i.test(t)) return; melde('Promise: ' + t); });
-  /* Startfehler-Tür (R04): steht nach 15 s noch nichts, sagt die Seite es mit Grund, statt leer zu bleiben */
-  setTimeout(function () { if (window.DS && DS.M && window.DSStudio) return; var d = document.createElement('div'); d.className = 'startfehler'; d.setAttribute('role', 'alert');
-    var g = window.__dsFehler || (navigator.onLine ? 'Die Daten des Hauses kamen nicht an.' : 'Dieser Rechner ist gerade ohne Internet.');
-    d.innerHTML = '<div><b>Drucksachen &amp; Feed startet nicht.</b><p></p><a href="">Neu laden</a> <a href="pruefung.html">Prüfung öffnen</a></div>'; d.querySelector('p').textContent = g;
-    document.body.appendChild(d); }, 15000);
-})();</script>
-<style>.startfehler{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#17110d;color:#d6c9bc;font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif}
-.startfehler>div{max-width:440px;padding:32px;border:1px solid rgba(191,145,99,.5);border-radius:14px;text-align:center}.startfehler b{font:500 22px 'Tenor Sans',Georgia,serif;color:#bf9163}
-.startfehler a{display:inline-block;margin:6px;padding:9px 18px;border-radius:999px;background:#bf9163;color:#17110d;text-decoration:none}</style>
-<script>if(!/[?&](demo|hilfe)/.test(location.search))document.documentElement.classList.add('start-gleich')</script>
-<script>/* Rückfall, falls das Studio nicht startet: die Startseite zeigt sich spätestens nach 5 s (start.js setzt «bereit» sonst selbst, sobald die Fotos da sind) */
-addEventListener('DOMContentLoaded',function(){setTimeout(function(){var s=document.getElementById('start');if(s)s.classList.add('bereit')},5000)});</script>
-<!-- Katalog früh (hängt von nichts ab) und die Kachelfotos des ersten Bildschirms gleich mit anfragen (30.10.2026: die Startseite wartet auf sie, vorher kamen sie erst ab 2,5 s). Dieselbe Auswahl wie start.js kommend()/kachel(): die nächsten vier Anlässe und die ersten drei Abteilungen, kleine Fassung. -->
+<script>(function(){var n=0,K="ih-druck-fehler";function melde(t){if(n>=20)return;n++;t=String(t).slice(0,300);window.__dsFehler=t;try{var l=JSON.parse(localStorage.getItem(K)||"[]");l.push({z:new Date().toISOString(),t});localStorage.setItem(K,JSON.stringify(l.slice(-20)))}catch(e){}}addEventListener("error",function(e){if(e.target&&e.target!==window)return;melde((e.message||"Fehler")+" @ "+String(e.filename||"").split("/").pop()+":"+(e.lineno||0))},true);addEventListener("unhandledrejection",function(e){var r=e.reason,t=String(r&&r.message||r);if(/fetch|network|load failed|abort/i.test(t))return;melde("Promise: "+t)});setTimeout(function(){if(window.DS&&DS.M&&window.DSStudio)return;var d=document.createElement("div");d.className="startfehler";d.setAttribute("role","alert");var g=window.__dsFehler||(navigator.onLine?"Die Daten des Hauses kamen nicht an.":"Dieser Rechner ist gerade ohne Internet.");d.innerHTML='<div><b>Drucksachen &amp; Feed startet nicht.</b><p></p><a href="">Neu laden</a> <a href="pruefung.html">Prüfung öffnen</a></div>';d.querySelector("p").textContent=g;document.body.appendChild(d)},15e3)})();</script>
+<style>.startfehler{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#17110d;color:#d6c9bc;font:15px/1.5 "Hanken Grotesk",system-ui,sans-serif}.startfehler>div{max-width:440px;padding:32px;border:1px solid rgba(191,145,99,.5);border-radius:14px;text-align:center}.startfehler b{font:500 22px "Tenor Sans",Georgia,serif;color:#bf9163}.startfehler a{display:inline-block;margin:6px;padding:9px 18px;border-radius:999px;background:#bf9163;color:#17110d;text-decoration:none}</style>
+<script>if(!/[?&](demo|hilfe)/.test(location.search))document.documentElement.classList.add("start-gleich");</script>
+<script>addEventListener("DOMContentLoaded",function(){setTimeout(function(){var s=document.getElementById("start");if(s)s.classList.add("bereit")},5e3)});</script>
+
 <script src="../_kleid/haus.js"></script>
 <script src="holen.js?v=11040011"></script>
 <script src="antworten.js?v=11040011"></script>
 <script src="daten.js?v=11040011"></script>
 <script src="vorfuehrung.js?v=film041104"></script>
 <script src="katalog.js?v=11040011"></script>
-<script>(function(){try{var K=window.DSKATALOG;if(!K||/[?&]haus=(?!ihrhaus)/.test(location.search))return;var h=new Date();h.setHours(0,0,0,0);var k=K.ANLAESSE.filter(function(a){return new Date(a.bis+"T00:00")>=h}).sort(function(x,y){return((new Date(x.von+"T00:00")<h)-(new Date(y.von+"T00:00")<h))||x.von.localeCompare(y.von)}).slice(0,4).map(function(a){return a.fotos[0]}).concat(K.ABTEILUNGEN.slice(0,3).map(function(a){return a.foto}));k.filter(function(f,i){return f&&k.indexOf(f)===i}).forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="../_haus/img/"+f+"-800.webp";document.head.appendChild(l)})}catch(e){}})();</script>
+<script>(function(){try{var K=window.DSKATALOG;if(!K||/[?&]haus=(?!ihrhaus)/.test(location.search))return;var h=new Date;h.setHours(0,0,0,0);var k=K.ANLAESSE.filter(function(a){return new Date(a.bis+"T00:00")>=h}).sort(function(x,y){return(new Date(x.von+"T00:00")<h)-(new Date(y.von+"T00:00")<h)||x.von.localeCompare(y.von)}).slice(0,4).map(function(a){return a.fotos[0]}).concat(K.ABTEILUNGEN.slice(0,3).map(function(a){return a.foto}));k.filter(function(f,i){return f&&k.indexOf(f)===i}).forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="../_haus/img/"+f+"-800.webp";document.head.appendChild(l)})}catch(e){}})();</script>
 <link rel="stylesheet" href="lib/auswahl.css?v=ih11040011">
 <link rel="stylesheet" href="studio.css?v=ih11040011">
 <link rel="stylesheet" href="ms-bureau.css?v=ih11040011">
-<script>/* Hauseigene Stilschicht (Robert 15./16.10.2026: GBR hell mit Bühne und Schweben wie die übrigen Werkzeuge des Hauses). Ein Haus ohne Eintrag bleibt beim Kern. */
-(function(){var HAUS_STIL={ihrhaus:1},h=new URLSearchParams(location.search).get('haus')||'ihrhaus';if(!HAUS_STIL[h])return;var b='haeuser/'+h+'/';var o='oberflaeche/';
-document.write('<link rel="stylesheet" href="'+b+'hell.css?v=ih11040011"><link rel="stylesheet" href="'+b+'feder.css?v=ih11040011">'
- +'<script src="'+b+'buehne.js?v=ih11040011" defer><\/script>'
- +'<script src="'+b+'feder.js?v=ih11040011" defer><\/script>'
- /* Werkzeug-Oberfläche «Die Bühne»: Paket des Hauses, dann die Hausschicht oberflaeche.* (Kopf, Rand, Startbilder wie in den anderen Werkzeugen) */
- +'<link rel="stylesheet" href="'+o+'grund.css?v=981c6e9a15"><link rel="stylesheet" href="'+o+'rahmen-buehne.css?v=d4b190fafe"><link rel="stylesheet" href="'+o+'kleid/ihrhaus.css?v=86ae7e819c"><link rel="stylesheet" href="'+b+'oberflaeche.css?v=ih11040011">'
- +'<script src="'+o+'kleid/ihrhaus.js?v=0faf36298c"><\/script><script src="'+o+'oberflaeche.js?v=0b1fa78a6c" defer><\/script><script src="'+b+'oberflaeche.js?v=0b1fa78a6cud081f5ad" defer><\/script>');})();</script>
+<script>(function(){var HAUS_STIL={ihrhaus:1},h=new URLSearchParams(location.search).get("haus")||"ihrhaus";if(!HAUS_STIL[h])return;var b="haeuser/"+h+"/";var o="oberflaeche/";document.write('<link rel="stylesheet" href="'+b+'hell.css?v=ih11040011"><link rel="stylesheet" href="'+b+'feder.css?v=ih11040011"><script src="'+b+'buehne.js?v=ih11040011" defer><\/script><script src="'+b+'feder.js?v=ih11040011" defer><\/script><link rel="stylesheet" href="'+o+'grund.css?v=981c6e9a15"><link rel="stylesheet" href="'+o+'rahmen-buehne.css?v=d4b190fafe"><link rel="stylesheet" href="'+o+'kleid/ihrhaus.css?v=86ae7e819c"><link rel="stylesheet" href="'+b+'oberflaeche.css?v=ih11040011"><script src="'+o+'kleid/ihrhaus.js?v=0faf36298c"><\/script><script src="'+o+'oberflaeche.js?v=0b1fa78a6c" defer><\/script><script src="'+b+'oberflaeche.js?v=0b1fa78a6cud081f5ad" defer><\/script>')})();</script>
 <link rel="stylesheet" href="plakat.css?v=ih11040011">
 <link rel="stylesheet" href="vorfuehrung.css?v=11040011">
 <script src="../../besuch.js?v=3c4c57a56e" defer></script><script src="../../verweil.js?v=5881fd455d" defer></script></head>
@@ -321,12 +298,6 @@ document.write('<link rel="stylesheet" href="'+b+'hell.css?v=ih11040011"><link r
 <script src="start.js?v=ih11040011"></script>
 <script src="plakat.js?v=ih11040011"></script>
 <script src="fuehrung.js?v=film041104"></script>
-<script>/* Handy (R07, Prüfung 16.10.2026): die Seitenleiste mit den Bereichen war unter 900 px ganz weg. Der Knopf «Bereiche» klappt sie als Fach auf,
-   nach der Wahl schliesst sie sich; Escape und Tippen daneben schliessen auch. */
-(function(){var k=document.getElementById('msBereiche'),s=document.getElementById('start');if(!k||!s)return;
-function zu(){s.classList.remove('leiste-auf');k.setAttribute('aria-expanded','false');}
-k.addEventListener('click',function(e){e.stopPropagation();var auf=!s.classList.contains('leiste-auf');s.classList.toggle('leiste-auf',auf);k.setAttribute('aria-expanded',String(auf));});
-s.addEventListener('click',function(e){if(!s.classList.contains('leiste-auf'))return;if(e.target.closest('.ms-leiste [data-ansicht],.ms-leiste [data-akt],.ms-leiste .ms-fuss button'))return setTimeout(zu,0);if(!e.target.closest('.ms-leiste'))zu();});
-addEventListener('keydown',function(e){if(e.key==='Escape')zu();});})();</script>
+<script>(function(){var k=document.getElementById("msBereiche"),s=document.getElementById("start");if(!k||!s)return;function zu(){s.classList.remove("leiste-auf");k.setAttribute("aria-expanded","false")}k.addEventListener("click",function(e){e.stopPropagation();var auf=!s.classList.contains("leiste-auf");s.classList.toggle("leiste-auf",auf);k.setAttribute("aria-expanded",String(auf))});s.addEventListener("click",function(e){if(!s.classList.contains("leiste-auf"))return;if(e.target.closest(".ms-leiste [data-ansicht],.ms-leiste [data-akt],.ms-leiste .ms-fuss button"))return setTimeout(zu,0);if(!e.target.closest(".ms-leiste"))zu()});addEventListener("keydown",function(e){if(e.key==="Escape")zu()})})();</script>
 </body>
 </html>

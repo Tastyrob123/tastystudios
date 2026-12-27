@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/css/main.css?v=169">
 <link rel="stylesheet" href="assets/css/dienste.css?v=169">
 <link rel="stylesheet" href="assets/css/auswahl.css?v=169">
-<script>try{if(sessionStorage.getItem('sus-da')||/[?&]nomotion/.test(location.search))document.documentElement.classList.add('kein-vorhang')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("sus-da")||/[?&]nomotion/.test(location.search))document.documentElement.classList.add("kein-vorhang")}catch(e){}</script>
 <script src="../../besuch.js?v=3c4c57a56e" defer></script><script src="../../verweil.js?v=5881fd455d" defer></script></head>
 <body>
 
@@ -134,14 +134,7 @@
     </div>
   </div>
 </section>
-<script>(function(){
-  var tor=document.querySelector('[data-konto-tor]'),k=document.querySelector('[data-konto]'),f=document.querySelector('[data-konto-form]');
-  function zeig(n){k.querySelectorAll('.konto__t').forEach(function(t){t.hidden=t.id!=='kt-'+n});k.querySelectorAll('.konto__nav [data-kt]').forEach(function(b){b.classList.toggle('an',b.dataset.kt===n)})}
-  f.addEventListener('submit',function(e){e.preventDefault();var gut=f.checkValidity();document.querySelector('[data-konto-fehler]').hidden=gut;if(!gut)return;
-    var n=f.nutzer.value.split('@')[0];document.querySelector('[data-konto-name]').textContent=n;f.reset();tor.hidden=true;k.hidden=false;zeig('uebersicht');k.scrollIntoView({block:'start'})});
-  k.addEventListener('click',function(e){var b=e.target.closest('[data-kt]');if(b)zeig(b.dataset.kt);if(e.target.closest('[data-konto-aus]')){k.hidden=true;tor.hidden=false}});
-  document.querySelector('[data-konto-details]').addEventListener('submit',function(e){e.preventDefault();document.querySelector('[data-konto-ok]').hidden=false});
-})();</script>
+<script>(function(){var tor=document.querySelector("[data-konto-tor]"),k=document.querySelector("[data-konto]"),f=document.querySelector("[data-konto-form]");function zeig(n){k.querySelectorAll(".konto__t").forEach(function(t){t.hidden=t.id!=="kt-"+n});k.querySelectorAll(".konto__nav [data-kt]").forEach(function(b){b.classList.toggle("an",b.dataset.kt===n)})}f.addEventListener("submit",function(e){e.preventDefault();var gut=f.checkValidity();document.querySelector("[data-konto-fehler]").hidden=gut;if(!gut)return;var n=f.nutzer.value.split("@")[0];document.querySelector("[data-konto-name]").textContent=n;f.reset();tor.hidden=true;k.hidden=false;zeig("uebersicht");k.scrollIntoView({block:"start"})});k.addEventListener("click",function(e){var b=e.target.closest("[data-kt]");if(b)zeig(b.dataset.kt);if(e.target.closest("[data-konto-aus]")){k.hidden=true;tor.hidden=false}});document.querySelector("[data-konto-details]").addEventListener("submit",function(e){e.preventDefault();document.querySelector("[data-konto-ok]").hidden=false})})();</script>
 </main>
 <footer class="fuss">
   <div class="in">
