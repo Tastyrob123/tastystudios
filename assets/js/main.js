@@ -226,7 +226,7 @@
   });
   /* Kontakt und Impressum haben keinen Umschalter: war zuletzt Restaurant gewählt, führen ihre Wege in diese Fassung zurück (24.12.2026) */
   (function () {
-    if (document.querySelector('.wahl') || !/\/(contact|legal)\.html$/.test(location.pathname)) return;
+    if (document.querySelector('.wahl') || !/\/(contact|legal|backoffice|masterclass)\.html$/.test(location.pathname)) return;
     var welt = null, q = /[?&]welt=(hotel|gastro)\b/.exec(location.search); try { welt = localStorage.getItem('tasty-welt'); } catch (e) {}
     if (q) welt = q[1];
     if (welt !== 'gastro') return;
